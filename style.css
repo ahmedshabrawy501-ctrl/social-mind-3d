@@ -303,6 +303,14 @@ html, body {
 .task-state[data-state='خلص'] { background: rgba(92, 190, 140, 0.2); color: #8fe0b0; }
 .task-state[data-state='مستني المراجعة'], .task-state[data-state='مستني'] { background: rgba(200, 160, 80, 0.2); color: #e8c078; }
 
+.card-tasks-empty {
+    display: block;
+    list-style: none;
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: var(--ink-faint);
+}
+
 /* مسار المراحل في الكارت */
 .card-stage { display: flex; flex-wrap: wrap; gap: 4px; margin: 9px 0 0; }
 .card-stage span {
