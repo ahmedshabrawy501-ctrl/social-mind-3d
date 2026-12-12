@@ -693,51 +693,6 @@ world.add(plant(12.2, -1.6, 0.95));
 world.add(plant(-0.2, -7.9, 0.8));
 
 
-function remotePod(x, z) {
-    const g = new THREE.Group();
-    g.position.set(x, 0, z);
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.02, 0.09, 44), mat('#2a3138', { metalness: 0.45, roughness: 0.4 }));
-    base.position.y = 0.045;
-    base.castShadow = true;
-    g.add(base);
-    const halo = new THREE.Mesh(new THREE.RingGeometry(0.58, 0.92, 48), new THREE.MeshBasicMaterial({ color: '#7fd7ff', transparent: true, opacity: 0.32, side: THREE.DoubleSide }));
-    halo.rotation.x = -Math.PI / 2;
-    halo.position.y = 0.095;
-    g.add(halo);
-    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.88, 1.95, 30, 1, true), new THREE.MeshBasicMaterial({ color: '#7fd7ff', transparent: true, opacity: 0.06, side: THREE.DoubleSide }));
-    beam.position.y = 1.05;
-    g.add(beam);
-    const frame = box(1.95, 1.2, 0.09, '#232a31', { metalness: 0.4, roughness: 0.45 });
-    frame.position.set(0, 1.6, -1.0);
-    g.add(frame);
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.78, 1.04), new THREE.MeshBasicMaterial({ color: '#5f9dbb' }));
-    screen.position.set(0, 1.6, -0.945);
-    g.add(screen);
-    const stand = cyl(0.05, 0.075, 1.0, '#232a31', 14, { metalness: 0.5, roughness: 0.4 });
-    stand.position.set(0, 0.55, -1.0);
-    g.add(stand);
-    const light = new THREE.PointLight('#8fd8ff', 5, 6.5, 2);
-    light.position.set(0, 1.5, -0.5);
-    g.add(light);
-    world.add(g);
-    return g;
-}
-
-function makeHologram(human) {
-    human.group.traverse((node) => {
-        if (!node.isMesh) return;
-        node.castShadow = false;
-        node.receiveShadow = false;
-        node.material = node.material.clone();
-        node.material.transparent = true;
-        node.material.opacity = 0.55;
-        node.material.emissive = new THREE.Color('#6fc9ff');
-        node.material.emissiveIntensity = 0.45;
-        node.material.depthWrite = false;
-    });
-    return human;
-}
-
 /* ---------------------------- الفريق ---------------------------- */
 
 const TEAM = [
@@ -763,11 +718,11 @@ const TEAM = [
         tasks: [['مونتاج ريلز الأسبوع', 'شغال عليه'], ['تصحيح ألوان حلقة العميل', 'شغال عليه'], ['ساوند ديزاين', 'خلص'], ['تصدير النسخ النهائية', 'مستني المراجعة']],
     },
     {
-        short: 'أحمد', key: 'ahmed', stage: 'ai', name: 'أحمد شبراوي', role: 'أخصائي ذكاء اصطناعي · بيشتغل من أي مكان',
-        deskX: 9.2, deskZ: -6.2, accent: '#7fa8b8', remote: true,
+        short: 'أحمد', key: 'ahmed', stage: 'ai', name: 'أحمد شبراوي', role: 'أخصائي ذكاء اصطناعي',
+        deskX: 3.1, deskZ: -0.9, accent: '#7fa8b8',
         look: { skin: '#d3a07a', hair: '#221a14', shirt: '#4b5f4a', trouser: '#33383d', hairStyle: 'short' },
-        shift: [0, 24 * 60], shiftText: 'متاح على طول · مش مرتبط بمكتب ولا بشيفت',
-        flow: 'أحمد افتراضي: بيشتغل من أي مكان، وحضوره في المكتب شاشة وهولوغرام، مش مكتب وكرسي.',
+        shift: [0, 24 * 60], shiftText: 'متاح على طول · بيرد على الفريق في أي وقت',
+        flow: 'أحمد مسؤول الذكاء الاصطناعي في المكتب: بيجهّز البرومبتات والأتمتة، وشغله بيعدّي على محمد زي باقي الفريق قبل التسليم.',
         tasks: [['برومبتات صور المنتجات', 'شغال عليه'], ['أتمتة تقارير الأداء', 'شغال عليه'], ['اختبار موديلات جديدة', 'شغال عليه']],
     },
     {
@@ -804,19 +759,6 @@ world.add(plant(-2.6, 8.1, 0.85));
 world.add(bookshelf(-0.4, ROOM.minZ + 0.42));
 
 TEAM.forEach((p) => {
-    if (p.remote) {
-        p.personZ = p.deskZ - 0.1;
-        remotePod(p.deskX, p.deskZ);
-        p.human = makeHologram(createHuman({ ...p.look, pose: 'stand' }));
-        p.group = p.human.group;
-        p.home = new THREE.Vector3(p.deskX, 0, p.personZ);
-        p.group.position.set(p.deskX, 0.98, p.personZ);
-        world.add(p.group);
-        p.label = pillSprite(p.name, p.role, 0.9);
-        p.label.position.set(p.deskX, 2.4, p.personZ);
-        world.add(p.label);
-        return;
-    }
     p.personZ = p.deskZ - 1.1;
     const d = desk(p.deskX, p.deskZ, p.accent);
     if (p.deskX > 0) d.scale.x = -1;
@@ -865,10 +807,11 @@ const MEETING = [new THREE.Vector3(6.0, 0, 1.4), new THREE.Vector3(6.2, 0, 4.2)]
 const ROUTES = {
     marwan: [new THREE.Vector3(3.1, 0, -3.6), new THREE.Vector3(-1.0, 0, 1.6), new THREE.Vector3(-8.4, 0, 2.4)],
     dina: [new THREE.Vector3(-3.1, 0, 2.0), new THREE.Vector3(-8.2, 0, 3.2)],
+    ahmed: [new THREE.Vector3(1.2, 0, 0.6), new THREE.Vector3(-4.6, 0, 0.6)],
     mohamed: [new THREE.Vector3(-7.4, 0, -2.0), new THREE.Vector3(-4.4, 0, -2.0), new THREE.Vector3(-3.1, 0, -3.4)],
 };
 
-const walkers = TEAM.filter((p) => !p.remote).map((p, i) => ({
+const walkers = TEAM.map((p, i) => ({
     p,
     route: ROUTES[p.key] || null,
     leg: 0,
@@ -1163,7 +1106,7 @@ function hotspot(key, x, z, label) {
     return group;
 }
 
-TEAM.forEach((p) => hotspot(p.key, p.deskX, p.deskZ + (p.remote ? 1.9 : 1.85), `مكتب ${p.short}`));
+TEAM.forEach((p) => hotspot(p.key, p.deskX, p.deskZ + 1.85, `مكتب ${p.short}`));
 hotspot('meeting', 7.6, 7.3, 'غرفة الاجتماعات');
 hotspot('coffee', -9.6, 5.6, 'ركن القهوة');
 
@@ -1189,13 +1132,6 @@ function animate() {
         camera.position.lerpVectors(tween.fromPos, tween.toPos, k);
         controls.target.lerpVectors(tween.fromTarget, tween.toTarget, k);
         if (tween.t >= 1) tween.active = false;
-    }
-
-    const virtualOne = TEAM.find((p) => p.remote);
-    if (virtualOne) {
-        virtualOne.human.update(dt, { seated: false, walking: false });
-        virtualOne.group.position.y = 0.98 + Math.sin(elapsed * 1.2) * 0.03;
-        virtualOne.group.rotation.y = Math.sin(elapsed * 0.4) * 0.25;
     }
 
     walkers.forEach((w) => {
