@@ -17,9 +17,9 @@ renderer.toneMappingExposure = 1.18;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#101317');
-scene.fog = new THREE.Fog('#101317', 46, 88);
+scene.fog = new THREE.Fog('#101317', 95, 180);
 
-const camera = new THREE.PerspectiveCamera(window.innerWidth / window.innerHeight < 0.85 ? 52 : 40, window.innerWidth / window.innerHeight, 0.1, 240);
+const camera = new THREE.PerspectiveCamera(window.innerWidth / window.innerHeight < 0.85 ? 58 : 44, window.innerWidth / window.innerHeight, 0.1, 320);
 camera.position.set(15.0, 12.6, 17.6);
 
 const controls = new OrbitControls(camera, canvas);
@@ -27,7 +27,7 @@ controls.target.set(0, 0.9, 0.2);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.minDistance = 3;
-controls.maxDistance = 62;
+controls.maxDistance = 110;
 controls.maxPolarAngle = Math.PI * 0.49;
 controls.minPolarAngle = 0.12;
 controls.panSpeed = 0.7;
@@ -41,15 +41,15 @@ scene.add(new THREE.HemisphereLight('#d6e6ff', '#23252b', 0.85));
 scene.add(new THREE.AmbientLight('#ffffff', 0.12));
 
 const sun = new THREE.DirectionalLight('#fff3e2', 2.35);
-sun.position.set(10, 17, 12);
+sun.position.set(16, 26, 18);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -20;
-sun.shadow.camera.right = 20;
-sun.shadow.camera.top = 20;
-sun.shadow.camera.bottom = -20;
+sun.shadow.camera.left = -34;
+sun.shadow.camera.right = 34;
+sun.shadow.camera.top = 30;
+sun.shadow.camera.bottom = -30;
 sun.shadow.camera.near = 1;
-sun.shadow.camera.far = 60;
+sun.shadow.camera.far = 95;
 sun.shadow.bias = -0.0005;
 sun.shadow.normalBias = 0.025;
 sun.shadow.radius = 2.2;
@@ -143,7 +143,7 @@ function sizeLabel(sprite, min = 0.24, max = 1.05, k = 0.024) {
 
 /* ---------------------------- the room ---------------------------- */
 
-const ROOM = { minX: -13, maxX: 13, minZ: -9, maxZ: 9, wall: 4.6 };
+const ROOM = { minX: -22, maxX: 22, minZ: -14, maxZ: 14, wall: 4.4 };
 const world = new THREE.Group();
 scene.add(world);
 
@@ -162,7 +162,7 @@ function floorTexture() {
     ctx.strokeRect(0, 0, 512, 512);
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(9, 6);
+    tex.repeat.set(15, 10);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
     return tex;
@@ -200,7 +200,7 @@ world.add(skirtSide);
 
 // window on the back wall
 const windowGroup = new THREE.Group();
-windowGroup.position.set(3.2, 2.55, ROOM.minZ + 0.17);
+windowGroup.position.set(4.0, 2.55, ROOM.minZ + 0.17);
 const glass = new THREE.Mesh(
     new THREE.PlaneGeometry(10.2, 3.2),
     new THREE.MeshStandardMaterial({ color: '#bcd6ee', emissive: '#c8dcf2', emissiveIntensity: 0.55, roughness: 0.2, metalness: 0.1 }),
@@ -231,7 +231,7 @@ const brandPlane = new THREE.Mesh(
         return tex;
     })(), transparent: true }),
 );
-brandPlane.position.set(-7.6, 3.05, ROOM.minZ + 0.17);
+brandPlane.position.set(-15.6, 3.0, ROOM.minZ + 0.17);
 world.add(brandPlane);
 
 // wall clock showing the real Cairo time
@@ -241,10 +241,10 @@ const clockCtx = clockCanvas.getContext('2d');
 const clockTex = new THREE.CanvasTexture(clockCanvas);
 clockTex.colorSpace = THREE.SRGBColorSpace;
 const wallClock = new THREE.Mesh(new THREE.CircleGeometry(0.52, 48), new THREE.MeshBasicMaterial({ map: clockTex, transparent: true }));
-wallClock.position.set(-3.9, 3.15, ROOM.minZ + 0.16);
+wallClock.position.set(-0.8, 2.62, -3.86);
 world.add(wallClock);
 const wallClockRim = new THREE.Mesh(new THREE.RingGeometry(0.52, 0.58, 48), new THREE.MeshBasicMaterial({ color: '#3a352f' }));
-wallClockRim.position.set(-3.9, 3.15, ROOM.minZ + 0.155);
+wallClockRim.position.set(-0.8, 2.62, -3.87);
 world.add(wallClockRim);
 
 function drawWallClock(h, m, s) {
@@ -293,10 +293,10 @@ function drawWallClock(h, m, s) {
 
 // whiteboard on the side wall
 const board = box(0.1, 1.7, 3.4, '#f8f8f5', { roughness: 0.35 });
-board.position.set(ROOM.minX + 0.22, 2.25, -2.2);
+board.position.set(ROOM.minX + 0.22, 2.25, -9.0);
 world.add(board);
 const boardFrame = box(0.06, 1.82, 3.52, '#b7b0a4');
-boardFrame.position.set(ROOM.minX + 0.16, 2.25, -2.2);
+boardFrame.position.set(ROOM.minX + 0.16, 2.25, -9.0);
 world.add(boardFrame);
 
 // سور قصير + درابزين زجاج على الجهة اليمنى
@@ -318,11 +318,64 @@ world.add(railTop);
 const rug = new THREE.Mesh(new THREE.CircleGeometry(3.1, 64), new THREE.MeshStandardMaterial({ color: '#c3ccc3', roughness: 1 }));
 rug.rotation.x = -Math.PI / 2;
 rug.scale.set(1, 0.78, 1);
-rug.position.set(0.4, 0.012, 1.4);
+rug.position.set(-12.0, 0.012, 10.6);
 rug.receiveShadow = true;
 world.add(rug);
 
+
+/* ---------------------- الجدران الداخلية والغرف ---------------------- */
+
+const PART_H = 3.1;
+
+function wallZ(z, x1, x2, h = PART_H, thick = 0.2) {
+    const w = box(Math.abs(x2 - x1), h, thick, wallMat);
+    w.position.set((x1 + x2) / 2, h / 2, z);
+    w.receiveShadow = true;
+    world.add(w);
+    return w;
+}
+
+function wallX(x, z1, z2, h = PART_H, thick = 0.2) {
+    const w = box(thick, h, Math.abs(z2 - z1), wallMat);
+    w.position.set(x, h / 2, (z1 + z2) / 2);
+    w.receiveShadow = true;
+    world.add(w);
+    return w;
+}
+
+function doorFrame(x, z, along = 'x', w = 2.6) {
+    const beam = along === 'x'
+        ? box(w + 0.3, 0.18, 0.26, '#d9d1c4')
+        : box(0.26, 0.18, w + 0.3, '#d9d1c4');
+    beam.position.set(x, 2.35, z);
+    world.add(beam);
+    const post1 = box(0.12, 2.35, 0.24, '#d9d1c4');
+    post1.position.set(along === 'x' ? x - w / 2 : x, 1.17, along === 'x' ? z : z - w / 2);
+    world.add(post1);
+    const post2 = box(0.12, 2.35, 0.24, '#d9d1c4');
+    post2.position.set(along === 'x' ? x + w / 2 : x, 1.17, along === 'x' ? z : z + w / 2);
+    world.add(post2);
+}
+
+// غرف الشغل في الضهر: محتوى | تصميم | مونتاج | سوشيال | ذكاء اصطناعي
+[-9, 1, 11, 16.5].forEach((x) => wallX(x, ROOM.minZ, -4));
+// حيطة الكوريدور بفتحات الأبواب
+[[-22, -16.8], [-14.2, -5.3], [-2.7, 4.7], [7.3, 12.45], [15.05, 17.95], [20.55, 22]].forEach(([a, b]) => wallZ(-4, a, b));
+[-15.5, -4, 6, 13.75, 19.25].forEach((x) => doorFrame(x, -4, 'x'));
+
+// مكتبك: أوضة كبيرة قدام يمين
+wallZ(0, 6, 7.9);
+wallZ(0, 10.7, ROOM.maxX);
+doorFrame(9.3, 0, 'x');
+wallX(6, 0, 5.9);
+wallX(6, 8.7, ROOM.maxZ);
+doorFrame(6, 7.3, 'z');
+
+// حواجز الاستقبال/الإدارة في الكوريدور
+wallZ(-4, -5.3, -2.7);
+
 /* ------------------------- furniture builders ------------------------- */
+
 
 function desk(x, z, accent) {
     const g = new THREE.Group();
@@ -681,18 +734,18 @@ function acousticWall(x, z) {
     }
 }
 
-ceilingLight(-9.6, -4.4);
-ceilingLight(-3.4, -4.4);
-ceilingLight(2.8, -4.4);
-ceilingLight(9.0, -4.4);
-ceilingLight(-8.2, 1.4);
-ceilingLight(-1.8, 1.4);
-ceilingLight(6.5, 1.4);
-ceilingLight(-1.5, 5.0);
-acousticWall(3.1, ROOM.minZ + 0.2);
-world.add(plant(-12.3, -1.2, 1.0));
-world.add(plant(12.2, -1.6, 0.95));
-world.add(plant(-0.2, -7.9, 0.8));
+ceilingLight(-15.5, -9.0);
+ceilingLight(-4.0, -9.0);
+ceilingLight(6.0, -9.0);
+ceilingLight(13.75, -9.0);
+ceilingLight(19.25, -9.0);
+ceilingLight(-8.0, -2.0);
+ceilingLight(6.0, -2.0);
+ceilingLight(14.0, 7.0);
+acousticWall(6.0, ROOM.minZ + 0.2);
+world.add(plant(-19.6, -2.0, 1.0));
+world.add(plant(18.6, -2.0, 0.95));
+world.add(plant(-6.0, -2.0, 0.8));
 
 
 /* ---------------------------- الفريق ---------------------------- */
@@ -700,28 +753,28 @@ world.add(plant(-0.2, -7.9, 0.8));
 const TEAM = [
     {
         short: 'ياسمين', key: 'yasmin', stage: 'content', name: 'ياسمين عبد الرحمن', role: 'محررة محتوى',
-        deskX: -9.6, deskZ: -6.6, accent: '#8ec0d0',
+        deskX: -15.5, deskZ: -10.6, accent: '#8ec0d0',
         look: { skin: '#e2b394', hair: '#2b2019', shirt: '#4f8d80', trouser: '#39414a', hairStyle: 'bun' },
         shift: [9 * 60, 21 * 60], shiftText: 'الشيفت النهاري · من 9 الصبح لـ 9 بالليل',
         tasks: [['كتابة كابشنات السوشيال', 'شغال عليه'], ['سكربتات الريلز', 'شغال عليه'], ['مراجعة لغة البوستات', 'خلص'], ['جدول النشر الأسبوعي', 'مستني المراجعة']],
     },
     {
         short: 'كريم', key: 'karim', stage: 'design', name: 'كريم منصور', role: 'مصمم جرافيك',
-        deskX: -3.2, deskZ: -6.6, accent: '#d6b478',
+        deskX: -4.0, deskZ: -10.6, accent: '#d6b478',
         look: { skin: '#c78d63', hair: '#1e1915', shirt: '#33465e', trouser: '#2e3138', hairStyle: 'short' },
         shift: [21 * 60, 9 * 60], shiftText: 'الشيفت الليلي · من 9 بالليل لـ 9 الصبح',
         tasks: [['تصميمات بوستات السوشيال', 'شغال عليه'], ['بانرات الحملة الجديدة', 'شغال عليه'], ['تعديلات بعد المراجعة', 'مستني المراجعة']],
     },
     {
         short: 'مروان', key: 'marwan', stage: 'video', name: 'مروان فتحي', role: 'مونتير فيديو',
-        deskX: 3.2, deskZ: -6.6, accent: '#b98a9a',
+        deskX: 6.0, deskZ: -10.6, accent: '#b98a9a',
         look: { skin: '#a9714b', hair: '#171310', shirt: '#6b4356', trouser: '#31343a', hairStyle: 'short' },
         shift: [21 * 60, 9 * 60], shiftText: 'الشيفت الليلي · من 9 بالليل لـ 9 الصبح',
         tasks: [['مونتاج ريلز الأسبوع', 'شغال عليه'], ['تصحيح ألوان حلقة العميل', 'شغال عليه'], ['ساوند ديزاين', 'خلص'], ['تصدير النسخ النهائية', 'مستني المراجعة']],
     },
     {
         short: 'أحمد', key: 'ahmed', stage: 'ai', name: 'أحمد شبراوي', role: 'أخصائي ذكاء اصطناعي',
-        deskX: 9.6, deskZ: -6.6, accent: '#7fa8b8',
+        deskX: 18.6, deskZ: -10.6, accent: '#7fa8b8',
         look: { skin: '#d3a07a', hair: '#221a14', shirt: '#4b5f4a', trouser: '#33383d', hairStyle: 'short' },
         shift: [0, 24 * 60], shiftText: 'متاح على طول · بيرد على الفريق في أي وقت',
         flow: 'أحمد مسؤول الذكاء الاصطناعي في المكتب: بيجهّز البرومبتات والأتمتة، وشغله بيعدّي على محمد زي باقي الفريق قبل التسليم.',
@@ -729,7 +782,7 @@ const TEAM = [
     },
     {
         short: 'محمد', key: 'mohamed', stage: 'review', name: 'محمد', role: 'مدير حسابات العملاء',
-        deskX: -9.6, deskZ: -0.2, accent: '#c9a15f',
+        deskX: -4.0, deskZ: -1.2, accent: '#c9a15f',
         look: { skin: '#c98f63', hair: '#211a14', shirt: '#7d3f4a', trouser: '#3a3d44', hairStyle: 'short' },
         shift: [10 * 60, 19 * 60], shiftText: 'الدوام · من 10 الصبح لـ 7 بالليل',
         flow: 'كل شغل الفريق بيعدّي عليه الأول: بيراجعه، وبيكتب الملاحظات، وبعد كده بيسلّمه للمساعد اللي بيدير الموقع.',
@@ -737,14 +790,14 @@ const TEAM = [
     },
     {
         short: 'دينا', key: 'dina', stage: 'content', name: 'دينا مصطفى', role: 'باحثة أدوات ومواقع مجانية',
-        deskX: -3.2, deskZ: -0.2, accent: '#9db98a',
+        deskX: -19.2, deskZ: -6.4, accent: '#9db98a',
         look: { skin: '#dda882', hair: '#241a13', shirt: '#5b7a5f', trouser: '#343a3f', hairStyle: 'bun' },
         shift: [10 * 60, 19 * 60], shiftText: 'الدوام · من 10 الصبح لـ 7 بالليل',
         tasks: [['أدوات تصميم مجانية', 'شغال عليه'], ['بدائل مجانية للبرامج المدفوعة', 'شغال عليه'], ['مواقع ستوك مجانية', 'خلص'], ['تقييم الأدوات واختبارها', 'شغال عليه']],
     },
     {
         short: 'مريم', key: 'mariam', stage: 'publish', name: 'مريم', role: 'مسؤولة السوشيال ميديا',
-        deskX: 3.2, deskZ: -0.2, accent: '#c98fb0',
+        deskX: 13.75, deskZ: -10.6, accent: '#c98fb0',
         look: { skin: '#dda882', hair: '#241a13', shirt: '#7a4f70', trouser: '#343a3f', hairStyle: 'bun' },
         shift: [10 * 60, 19 * 60], shiftText: 'الدوام · من 10 الصبح لـ 7 بالليل',
         flow: 'مريم مسؤولة السوشيال ميديا: بتاخد المحتوى والتصميم الجاهز، بتجهّز البوست، بتظبط جدول النشر، وبعدها بتنشر على صفحات الفيسبوك.',
@@ -752,21 +805,27 @@ const TEAM = [
     },
     {
         short: 'ياسر', key: 'yasser', stage: 'review', name: 'مستر ياسر', role: 'مدير المكتب والموارد البشرية',
-        deskX: 9.6, deskZ: -0.2, accent: '#8f96a3',
+        deskX: 2.2, deskZ: -1.2, accent: '#8f96a3',
         look: { skin: '#cf9a70', hair: '#2b2b2b', shirt: '#3f4a5c', trouser: '#2b2f35', hairStyle: 'short' },
         shift: [9 * 60, 18 * 60], shiftText: 'الدوام · من 9 الصبح لـ 6 بالليل',
         tasks: [['متابعة الحضور والشيفتات', 'شغال عليه'], ['طلبات الفريق والمشتريات', 'شغال عليه'], ['تنظيم اجتماعات الأسبوع', 'خلص'], ['تقييم الأداء الشهري', 'مستني']],
     },
 ];
 
-world.add(meetingRoom());
-world.add(coffeeCorner());
-world.add(lounge());
-world.add(plant(-12.1, -7.7, 1.15));
-world.add(plant(12.2, -7.8, 1.0));
-world.add(plant(12.3, 8.2, 0.95));
-world.add(plant(-2.6, 8.1, 0.85));
-world.add(bookshelf(-0.4, ROOM.minZ + 0.42));
+const meetingGroup = meetingRoom();
+meetingGroup.position.set(0.0, 0, 9.0);
+world.add(meetingGroup);
+const coffeeGroup = coffeeCorner();
+coffeeGroup.position.set(-16.4, 0, 9.2);
+world.add(coffeeGroup);
+const loungeGroup = lounge();
+loungeGroup.position.set(-11.6, 0, 11.4);
+world.add(loungeGroup);
+world.add(plant(-21.0, -12.6, 1.15));
+world.add(plant(21.0, -12.7, 1.0));
+world.add(plant(21.0, 13.0, 0.95));
+world.add(plant(-21.2, 13.0, 0.85));
+world.add(bookshelf(13.6, ROOM.minZ + 0.42));
 
 TEAM.forEach((p) => {
     p.personZ = p.deskZ - 1.1;
@@ -794,6 +853,24 @@ TEAM.forEach((p) => {
     world.add(plaque);
 });
 
+/* ------------------------- مكتبك أنت ------------------------- */
+
+const ownerDesk = desk(14.0, 6.2, '#4f8d80');
+world.add(ownerDesk);
+const ownerChair = createChair();
+ownerChair.position.set(14.0, 0, 5.05);
+world.add(ownerChair);
+const ownerLabel = pillSprite('مكتبك أنت', 'المساعد بيدير الشغل من هنا', 0.8);
+ownerLabel.position.set(14.0, 2.2, 4.6);
+world.add(ownerLabel);
+const ownerLounge = lounge();
+ownerLounge.position.set(17.6, 0, 11.2);
+ownerLounge.rotation.y = -Math.PI / 2;
+world.add(ownerLounge);
+world.add(plant(20.6, 3.2, 1.0));
+world.add(bookshelf(12.2, 0.42));
+world.add(plant(7.4, 1.2, 0.9));
+
 /* ------------------------- الحركة والمسارات ------------------------- */
 
 function moveTowards(obj, target, speed, dt) {
@@ -815,11 +892,12 @@ const COFFEE = [new THREE.Vector3(-8.4, 0, 3.0)];
 const MEETING = [new THREE.Vector3(6.0, 0, 1.4), new THREE.Vector3(6.2, 0, 4.2)];
 
 const ROUTES = {
-    marwan: [new THREE.Vector3(3.2, 0, -3.4), new THREE.Vector3(-1.0, 0, 1.2), new THREE.Vector3(-7.6, 0, 3.6)],
-    ahmed: [new THREE.Vector3(9.6, 0, -3.4), new THREE.Vector3(0.2, 0, -3.4)],
-    mohamed: [new THREE.Vector3(-9.6, 0, -3.4), new THREE.Vector3(-3.0, 0, -3.4), new THREE.Vector3(1.2, 0, -3.4)],
-    dina: [new THREE.Vector3(-3.2, 0, 1.6), new THREE.Vector3(-6.8, 0, 3.6)],
-    mariam: [new THREE.Vector3(3.2, 0, 1.6), new THREE.Vector3(0.6, 0, 1.2)],
+    marwan: [new THREE.Vector3(6.0, 0, -6.4), new THREE.Vector3(6.0, 0, -2.4), new THREE.Vector3(2.0, 0, -2.4)],
+    ahmed: [new THREE.Vector3(18.6, 0, -6.4), new THREE.Vector3(18.6, 0, -2.6), new THREE.Vector3(14.0, 0, -2.6)],
+    mariam: [new THREE.Vector3(13.75, 0, -6.4), new THREE.Vector3(13.75, 0, -2.6), new THREE.Vector3(17.0, 0, -2.6)],
+    mohamed: [new THREE.Vector3(-4.0, 0, -2.6), new THREE.Vector3(0.5, 0, -2.6)],
+    yasser: [new THREE.Vector3(2.2, 0, -2.6), new THREE.Vector3(-1.5, 0, -2.6)],
+    dina: [new THREE.Vector3(-19.2, 0, -3.2), new THREE.Vector3(-15.5, 0, -3.2)],
 };
 
 const walkers = TEAM.map((p, i) => ({
@@ -862,14 +940,24 @@ function personView(p) {
 }
 
 const VIEWS = {
-    overview: { pos: new THREE.Vector3(9.8, 26.2, 31.8), target: new THREE.Vector3(2.6, 0.0, 1.2) },
-    meeting: { pos: new THREE.Vector3(7.0, 3.6, 13.4), target: new THREE.Vector3(8.2, 0.95, 6.4) },
-    coffee: { pos: new THREE.Vector3(-8.4, 2.4, 12.4), target: new THREE.Vector3(-11.0, 1.0, 5.2) },
+    overview: { pos: new THREE.Vector3(16.0, 42.0, 50.0), target: new THREE.Vector3(-1.0, 0.2, 2.0) },
+    myoffice: { pos: new THREE.Vector3(9.0, 8.0, 20.0), target: new THREE.Vector3(14.0, 1.0, 6.0) },
+    content: { pos: new THREE.Vector3(-15.5, 8.5, 2.0), target: new THREE.Vector3(-15.5, 0.9, -9.0) },
+    design: { pos: new THREE.Vector3(-4.0, 8.5, 2.0), target: new THREE.Vector3(-4.0, 0.9, -9.0) },
+    video: { pos: new THREE.Vector3(6.0, 8.5, 2.0), target: new THREE.Vector3(6.0, 0.9, -9.0) },
+    social: { pos: new THREE.Vector3(13.75, 8.5, 2.0), target: new THREE.Vector3(13.75, 0.9, -9.0) },
+    ai: { pos: new THREE.Vector3(19.25, 8.5, 2.0), target: new THREE.Vector3(19.25, 0.9, -9.0) },
+    meeting: { pos: new THREE.Vector3(0.0, 4.5, 19.0), target: new THREE.Vector3(0.0, 1.0, 9.0) },
+    coffee: { pos: new THREE.Vector3(-16.4, 4.5, 19.0), target: new THREE.Vector3(-16.4, 1.0, 9.2) },
 };
 TEAM.forEach((p) => { VIEWS[p.key] = personView(p); });
 
-const NAV_ORDER = ['overview', ...TEAM.map((p) => p.key), 'meeting', 'coffee'];
-const NAV_LABEL = { overview: 'المكتب كله', meeting: 'غرفة الاجتماعات', coffee: 'ركن القهوة' };
+const NAV_ORDER = ['overview', 'myoffice', 'content', 'design', 'video', 'social', 'ai', ...TEAM.map((p) => p.key), 'meeting', 'coffee'];
+const NAV_LABEL = {
+    overview: 'المكتب كله', myoffice: 'مكتبك', content: 'غرفة المحتوى', design: 'غرفة التصميم',
+    video: 'غرفة المونتاج', social: 'غرفة السوشيال', ai: 'غرفة الذكاء الاصطناعي',
+    meeting: 'غرفة الاجتماعات', coffee: 'ركن القهوة',
+};
 TEAM.forEach((p) => { NAV_LABEL[p.key] = `مكتب ${p.short}`; });
 
 const navEl = document.querySelector('.nav');
