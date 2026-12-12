@@ -1230,6 +1230,12 @@ if (instantView && VIEWS[instantView]) {
     document.querySelectorAll('.nav button').forEach((b) => b.classList.toggle('is-on', b.dataset.go === instantView));
     if (TEAM.some((p) => p.key === instantView)) showCard(instantView);
 }
+if (!instantView) {
+    const framed = viewFor('overview');
+    camera.position.copy(framed.pos);
+    controls.target.copy(framed.target);
+    controls.update();
+}
 const startView = (window.location.hash || '').replace('#', '');
 if (startView && VIEWS[startView]) setTimeout(() => goTo(startView), 300);
 
