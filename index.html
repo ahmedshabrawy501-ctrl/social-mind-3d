@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>سوشيال مايند · مكتب ثلاثي الأبعاد</title>
+<meta name="description" content="سوشيال مايند: شركة تسويق افتراضية، مكتب ثلاثي الأبعاد تتحرك فيه بالماوس وتشوف الفريق والشيفتات." />
+<link rel="stylesheet" href="./style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./three.module.js",
+    "three/addons/": "./addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-ar">سوشيال مايند</span>
+      <span class="brand-en">Social Mind</span>
+    </div>
+    <p class="tagline">شركة تسويق · مكتب ثلاثي الأبعاد</p>
+  </header>
+
+  <nav class="nav" aria-label="تنقل سريع"></nav>
+
+  <section class="clock" aria-live="polite">
+    <p class="clock-label">الساعة في الزقازيق</p>
+    <p class="clock-time" id="clock-time">--:--</p>
+    <p class="clock-date" id="clock-date"> </p>
+    <p class="clock-shift" id="clock-shift"> </p>
+    <p class="clock-left" id="clock-left"> </p>
+  </section>
+
+  <section class="card" id="card" hidden>
+    <button type="button" class="card-close" id="card-close" aria-label="قفل الكارت">×</button>
+    <p class="card-state" id="card-state"> </p>
+    <h2 class="card-name" id="card-name"> </h2>
+    <p class="card-role" id="card-role"> </p>
+    <p class="card-flow" id="card-flow" hidden></p>
+    <p class="card-shift" id="card-shift"> </p>
+    <p class="card-stage" id="card-stage"></p>
+    <p class="card-tasks-label">شغله دلوقتي</p>
+    <ul class="card-tasks" id="card-tasks"></ul>
+  </section>
+
+  <section class="tasks" id="tasks">
+    <h2 class="tasks-title">مهامك انت</h2>
+    <form class="tasks-form" id="tasks-form" autocomplete="off">
+      <input id="task-input" type="text" placeholder="اكتب مهمة…" maxlength="160" />
+      <button type="submit">أضف</button>
+    </form>
+    <ul class="tasks-list" id="tasks-list"></ul>
+    <p class="tasks-note">المهام دي بتتحفظ في المتصفح بتاعك بس، ومحدش بيشوفها غيرك. التنفيذ الحقيقي بيحصل لما تبعت المهمة للمساعد في الشات.</p>
+  </section>
+
+  <p class="hint">اسحب بالماوس تدور حوالين المكتب · اضغط على أي مكان تروحله · عجلة الماوس تقرّب</p>
+
+  <p class="note">الشركة افتراضية، والفريق كله شخصيات في الصفحة. الشغل الحقيقي بيتنفّذ عن طريق المساعد اللي بيدير الموقع.</p>
+
+  <div class="loader" id="loader">
+    <p>بيتحمّل المكتب…</p>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

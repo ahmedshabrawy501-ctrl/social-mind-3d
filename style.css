@@ -1,0 +1,341 @@
+:root {
+    --ink: #1d1a17;
+    --paper: #f6f2ec;
+    --line: rgba(29, 26, 23, 0.12);
+    --teal: #4f8d80;
+    --teal-soft: rgba(79, 141, 128, 0.14);
+    --navy: #33465e;
+    --gold: #c08a3e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #0f1114;
+    color: var(--ink);
+    font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+#app { position: relative; height: 100%; }
+
+#scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+.topbar {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    background: rgba(246, 242, 236, 0.9);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(15, 17, 20, 0.14);
+}
+
+.brand-ar { font-size: 19px; font-weight: 700; letter-spacing: 0.2px; }
+.brand-en { font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(29, 26, 23, 0.55); }
+.tagline { margin: 0; font-size: 12.5px; color: rgba(29, 26, 23, 0.62); }
+
+.nav {
+    position: absolute;
+    top: 84px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.nav button {
+    font: inherit;
+    font-size: 13.5px;
+    padding: 9px 16px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: rgba(246, 242, 236, 0.86);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: right;
+    backdrop-filter: blur(8px);
+    transition: background 160ms ease, color 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+.nav button:hover { background: #fff; transform: translateX(-2px); }
+
+.nav button.is-on {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+}
+
+.clock {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    min-width: 250px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(246, 242, 236, 0.92);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 28px rgba(15, 17, 20, 0.16);
+}
+
+.clock-label { margin: 0 0 2px; font-size: 11.5px; letter-spacing: 0.4px; color: rgba(29, 26, 23, 0.55); }
+.clock-time { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.clock-date { margin: 2px 0 10px; font-size: 12.5px; color: rgba(29, 26, 23, 0.6); }
+.clock-shift { margin: 0; font-size: 13.5px; line-height: 1.6; }
+.clock-shift b { color: var(--teal); }
+.clock-left { margin: 4px 0 0; font-size: 12.5px; color: rgba(29, 26, 23, 0.62); }
+
+.card {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    width: 300px;
+    padding: 18px 20px 20px;
+    border-radius: 16px;
+    background: rgba(246, 242, 236, 0.95);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 32px rgba(15, 17, 20, 0.18);
+}
+
+.card-close {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: transparent;
+    font-size: 17px;
+    line-height: 1;
+    color: rgba(29, 26, 23, 0.6);
+    cursor: pointer;
+}
+
+.card-state {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    background: var(--teal-soft);
+    color: var(--teal);
+}
+
+.card-state.is-off { background: rgba(29, 26, 23, 0.07); color: rgba(29, 26, 23, 0.55); }
+
+.card-name { margin: 0 0 4px; font-size: 19px; }
+.card-role { margin: 0 0 10px; font-size: 13px; color: rgba(29, 26, 23, 0.62); }
+.card-shift { margin: 0 0 10px; font-size: 12.5px; padding: 8px 10px; border-radius: 10px; background: rgba(29, 26, 23, 0.05); }
+
+.card-tasks { margin: 0; padding: 0 16px 0 0; font-size: 13px; line-height: 1.85; color: rgba(29, 26, 23, 0.82); }
+
+.hint {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: rgba(246, 242, 236, 0.9);
+    background: rgba(15, 17, 20, 0.5);
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+}
+
+.note {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    max-width: 320px;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: rgba(246, 242, 236, 0.82);
+    background: rgba(15, 17, 20, 0.42);
+    backdrop-filter: blur(6px);
+}
+
+.loader {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #0f1114;
+    color: rgba(246, 242, 236, 0.8);
+    font-size: 14px;
+    transition: opacity 500ms ease;
+    z-index: 10;
+}
+
+.loader.is-done { opacity: 0; pointer-events: none; }
+
+@media (max-width: 780px) {
+    .topbar { top: 12px; right: 12px; left: 12px; padding: 8px 12px; }
+    .brand-ar { font-size: 16px; }
+    .tagline { display: none; }
+    .note { display: none; }
+    .nav {
+        top: 64px;
+        bottom: auto;
+        right: 12px;
+        left: 12px;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav button { flex: 0 0 auto; font-size: 12.5px; padding: 8px 12px; }
+    .clock { bottom: 12px; right: 12px; left: 12px; min-width: 0; padding: 11px 14px 12px; }
+    .clock-time { font-size: 24px; }
+    .clock-date { margin: 0 0 6px; font-size: 11.5px; }
+    .clock-shift { font-size: 12.5px; }
+    .clock-left { font-size: 11.5px; }
+    .card { bottom: 12px; left: 12px; right: 12px; width: auto; }
+    .hint { display: none; }
+}
+
+/* الفريق الأكبر: النافبار بيسكرول */
+.nav {
+    max-height: calc(100vh - 190px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-inline-end: 2px;
+}
+.nav::-webkit-scrollbar { width: 6px; }
+.nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 6px; }
+
+.card-flow {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #3c4a44;
+    background: rgba(79, 141, 128, 0.12);
+    border-inline-start: 3px solid #4f8d80;
+    border-radius: 8px;
+    padding: 9px 11px;
+}
+
+.card-tasks-label {
+    margin: 14px 0 6px;
+    font-size: 12px;
+    color: #7b7568;
+}
+
+.card-tasks li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.task-state {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    background: rgba(79, 141, 128, 0.16);
+    color: #3f7267;
+}
+.task-state[data-state='خلص'] { background: rgba(70, 120, 90, 0.2); color: #2f6b48; }
+.task-state[data-state='مستني المراجعة'], .task-state[data-state='مستني'] { background: rgba(176, 140, 70, 0.2); color: #8a6420; }
+
+@media (max-width: 780px) {
+    .nav { max-height: none; overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap; }
+}
+
+/* صندوق المهام */
+.tasks {
+    position: fixed;
+    top: 122px;
+    left: 18px;
+    width: 296px;
+    background: rgba(24, 28, 32, 0.78);
+    color: #eef1ef;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 12px 13px 11px;
+    backdrop-filter: blur(10px);
+    z-index: 6;
+}
+.tasks-title { margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: #eef1ef; }
+.tasks-form { display: flex; gap: 6px; }
+.tasks-form input {
+    flex: 1;
+    min-width: 0;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    padding: 7px 9px;
+    font: inherit;
+    font-size: 12.5px;
+}
+.tasks-form input::placeholder { color: rgba(255, 255, 255, 0.45); }
+.tasks-form button {
+    border: 0;
+    border-radius: 9px;
+    background: #4f8d80;
+    color: #fff;
+    font: inherit;
+    font-size: 12.5px;
+    padding: 7px 11px;
+    cursor: pointer;
+}
+.tasks-list { list-style: none; margin: 9px 0 0; padding: 0; display: grid; gap: 6px; max-height: 172px; overflow-y: auto; }
+.tasks-list li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    padding: 6px 8px;
+}
+.tasks-list li button {
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0 2px;
+}
+.tasks-note { margin: 9px 0 0; font-size: 10.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.6); }
+.tasks-empty { font-size: 11.5px; color: rgba(255, 255, 255, 0.5); }
+
+/* مسار المراحل في الكارت */
+.card-stage { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 0; }
+.card-stage span {
+    font-size: 10px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.06);
+    color: #7c766a;
+    white-space: nowrap;
+}
+.card-stage span.is-now { background: #4f8d80; color: #fff; font-weight: 700; }
+.card-stage span.is-past { background: rgba(79, 141, 128, 0.18); color: #3f7267; }
+
+@media (max-width: 780px) {
+    .tasks { position: static; width: auto; margin: 10px 12px 0; }
+}
