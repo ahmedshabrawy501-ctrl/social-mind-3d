@@ -779,28 +779,28 @@ const TEAM = [
         short: 'ياسمين', key: 'yasmin', stage: 'content', name: 'ياسمين عبد الرحمن', role: 'محررة محتوى',
         deskX: -15.5, deskZ: -10.6, accent: '#8ec0d0',
         look: { skin: '#e2b394', hair: '#2b2019', shirt: '#4f8d80', trouser: '#39414a', hairStyle: 'bun' },
-        shift: [9 * 60, 21 * 60], shiftText: 'الشيفت النهاري · من 9 الصبح لـ 9 بالليل',
+        shift: [13 * 60, 20 * 60], shiftText: 'الشيفت الموحّد · من 1 الضهر لـ 8 بالليل · 7 ساعات',
         tasks: [],
     },
     {
         short: 'كريم', key: 'karim', stage: 'design', name: 'كريم منصور', role: 'مصمم جرافيك',
         deskX: -4.0, deskZ: -10.6, accent: '#d6b478',
         look: { skin: '#c78d63', hair: '#1e1915', shirt: '#33465e', trouser: '#2e3138', hairStyle: 'short' },
-        shift: [21 * 60, 9 * 60], shiftText: 'الشيفت الليلي · من 9 بالليل لـ 9 الصبح',
+        shift: [13 * 60, 20 * 60], shiftText: 'الشيفت الموحّد · من 1 الضهر لـ 8 بالليل · 7 ساعات',
         tasks: [],
     },
     {
         short: 'مروان', key: 'marwan', stage: 'video', name: 'مروان فتحي', role: 'مونتير فيديو',
         deskX: 6.0, deskZ: -10.6, accent: '#b98a9a',
         look: { skin: '#a9714b', hair: '#171310', shirt: '#6b4356', trouser: '#31343a', hairStyle: 'short' },
-        shift: [21 * 60, 9 * 60], shiftText: 'الشيفت الليلي · من 9 بالليل لـ 9 الصبح',
+        shift: [13 * 60, 20 * 60], shiftText: 'الشيفت الموحّد · من 1 الضهر لـ 8 بالليل · 7 ساعات',
         tasks: [],
     },
     {
         short: 'أحمد', key: 'ahmed', stage: 'ai', name: 'أحمد شبراوي', role: 'أخصائي ذكاء اصطناعي',
         deskX: 18.6, deskZ: -10.6, accent: '#7fa8b8',
         look: { skin: '#d3a07a', hair: '#221a14', shirt: '#4b5f4a', trouser: '#33383d', hairStyle: 'short' },
-        shift: [0, 24 * 60], shiftText: 'متاح على طول · بيرد على الفريق في أي وقت',
+        shift: [13 * 60, 20 * 60], shiftText: 'الشيفت الموحّد · من 1 الضهر لـ 8 بالليل · 7 ساعات',
         flow: 'أحمد مسؤول الذكاء الاصطناعي في المكتب: بيجهّز البرومبتات والأتمتة، وشغله بيعدّي على محمد زي باقي الفريق قبل التسليم.',
         tasks: [],
     },
@@ -808,7 +808,7 @@ const TEAM = [
         short: 'محمد', key: 'mohamed', stage: 'review', name: 'محمد', role: 'مدير حسابات العملاء',
         deskX: -4.0, deskZ: -1.2, accent: '#c9a15f',
         look: { skin: '#c98f63', hair: '#211a14', shirt: '#7d3f4a', trouser: '#3a3d44', hairStyle: 'short' },
-        shift: [10 * 60, 19 * 60], shiftText: 'الدوام · من 10 الصبح لـ 7 بالليل',
+        shift: [13 * 60, 20 * 60], shiftText: 'الشيفت الموحّد · من 1 الضهر لـ 8 بالليل · 7 ساعات',
         flow: 'كل شغل الفريق بيعدّي عليه الأول: بيراجعه، وبيكتب الملاحظات، وبعد كده بيسلّمه للمساعد اللي بيدير الموقع.',
         tasks: [],
     },
@@ -816,14 +816,14 @@ const TEAM = [
         short: 'دينا', key: 'dina', stage: 'content', name: 'دينا مصطفى', role: 'باحثة أدوات ومواقع مجانية',
         deskX: -19.2, deskZ: -6.4, accent: '#9db98a',
         look: { skin: '#dda882', hair: '#241a13', shirt: '#5b7a5f', trouser: '#343a3f', hairStyle: 'bun' },
-        shift: [10 * 60, 19 * 60], shiftText: 'الدوام · من 10 الصبح لـ 7 بالليل',
+        shift: [13 * 60, 20 * 60], shiftText: 'الشيفت الموحّد · من 1 الضهر لـ 8 بالليل · 7 ساعات',
         tasks: [],
     },
     {
         short: 'مريم', key: 'mariam', stage: 'publish', name: 'مريم', role: 'مسؤولة السوشيال ميديا',
         deskX: 13.75, deskZ: -10.6, accent: '#c98fb0',
         look: { skin: '#dda882', hair: '#241a13', shirt: '#7a4f70', trouser: '#343a3f', hairStyle: 'bun' },
-        shift: [10 * 60, 19 * 60], shiftText: 'الدوام · من 10 الصبح لـ 7 بالليل',
+        shift: [13 * 60, 20 * 60], shiftText: 'الشيفت الموحّد · من 1 الضهر لـ 8 بالليل · 7 ساعات',
         flow: 'مريم مسؤولة السوشيال ميديا: بتاخد المحتوى والتصميم الجاهز، بتجهّز البوست، بتظبط جدول النشر، وبعدها بتنشر على صفحات الفيسبوك.',
         tasks: [],
     },
@@ -831,7 +831,7 @@ const TEAM = [
         short: 'ياسر', key: 'yasser', stage: 'review', name: 'مستر ياسر', role: 'مدير المكتب والموارد البشرية',
         deskX: 2.2, deskZ: -1.2, accent: '#8f96a3',
         look: { skin: '#cf9a70', hair: '#2b2b2b', shirt: '#3f4a5c', trouser: '#2b2f35', hairStyle: 'short' },
-        shift: [9 * 60, 18 * 60], shiftText: 'الدوام · من 9 الصبح لـ 6 بالليل',
+        shift: [13 * 60, 20 * 60], shiftText: 'الشيفت الموحّد · من 1 الضهر لـ 8 بالليل · 7 ساعات',
         flow: 'مستر ياسر مدير المكتب والموارد البشرية، وبيشتغل تحت إدارة المساعد: بيظبط الحضور والشيفتات وطلبات الفريق، والقرار النهائي في الشغل عند المساعد.',
         tasks: [],
     },
@@ -904,63 +904,9 @@ world.add(plant(20.6, 3.2, 1.0));
 world.add(bookshelf(12.2, 0.42));
 world.add(plant(7.4, 1.2, 0.9));
 
-/* ------------------------- الحركة والمسارات ------------------------- */
-
-function moveTowards(obj, target, speed, dt) {
-    const dir = target.clone().sub(obj.position);
-    dir.y = 0;
-    const dist = dir.length();
-    if (dist < 0.06) return true;
-    dir.normalize().multiplyScalar(Math.min(speed * dt, dist));
-    obj.position.add(dir);
-    const angle = Math.atan2(dir.x, dir.z);
-    let diff = angle - obj.rotation.y;
-    while (diff > Math.PI) diff -= Math.PI * 2;
-    while (diff < -Math.PI) diff += Math.PI * 2;
-    obj.rotation.y += diff * Math.min(1, dt * 7);
-    return false;
-}
-
-const COFFEE = [new THREE.Vector3(-8.4, 0, 3.0)];
-const MEETING = [new THREE.Vector3(6.0, 0, 1.4), new THREE.Vector3(6.2, 0, 4.2)];
-
-const ROUTES = {
-    marwan: [new THREE.Vector3(6.0, 0, -6.4), new THREE.Vector3(6.0, 0, -2.4), new THREE.Vector3(2.0, 0, -2.4)],
-    ahmed: [new THREE.Vector3(18.6, 0, -6.4), new THREE.Vector3(18.6, 0, -2.6), new THREE.Vector3(14.0, 0, -2.6)],
-    mariam: [new THREE.Vector3(13.75, 0, -6.4), new THREE.Vector3(13.75, 0, -2.6), new THREE.Vector3(17.0, 0, -2.6)],
-    mohamed: [new THREE.Vector3(-4.0, 0, -2.6), new THREE.Vector3(0.5, 0, -2.6)],
-    dina: [new THREE.Vector3(-19.2, 0, -3.2), new THREE.Vector3(-15.5, 0, -3.2)],
-    yasser: [new THREE.Vector3(2.2, 0, -2.6), new THREE.Vector3(-1.5, 0, -2.6)],
-};
-
-const walkers = TEAM.map((p, i) => ({
-    p,
-    route: ROUTES[p.key] || null,
-    leg: 0,
-    mode: 'sit',
-    timer: 12 + i * 5 + Math.random() * 8,
-    standTimer: 0,
-}));
-
-function startWalk(walker) {
-    if (!walker.route) {
-        walker.timer = 20 + Math.random() * 14;
-        return;
-    }
-    walker.mode = 'stand';
-    walker.standTimer = 0.75;
-    walker.p.human.setPose('stand');
-}
-
-function arriveHome(walker) {
-    const p = walker.p;
-    p.group.position.set(p.home.x, 0.47, p.home.z);
-    p.group.rotation.y = 0;
-    p.human.setPose('sit');
-    walker.mode = 'sit';
-    walker.leg = 0;
-    walker.timer = 22 + Math.random() * 18;
-}
+/* ---------------------- الفريق قاعد على مكاتبه ---------------------- */
+/* مفيش حد بيسيب مكتبه ولا بيختفي في أي وقت: الفريق كله قاعد في المشهد على طول.
+   الشيفت (1 الضهر – 8 بالليل) معلومة في البار العلوي بس، ومش بتشيل حد من المشهد. */
 
 /* ---------------------------- الكاميرا ---------------------------- */
 
@@ -1175,10 +1121,7 @@ function showCard(key) {
     const person = TEAM.find((p) => p.key === key);
     if (!person) return;
     cardKey = key;
-    const now = cairoNow();
-    const on = onShift(person, now);
-    cardState.textContent = on ? 'في الشيفت دلوقتي' : 'بعيد عن الشيفت';
-    cardState.classList.toggle('is-off', !on);
+    cardState.textContent = 'قاعد على مكتبه دلوقتي';
     cardName.textContent = person.name;
     cardRole.textContent = person.role;
     cardFlow.textContent = person.flow || '';
@@ -1236,15 +1179,9 @@ function tickClock() {
         const left = Math.round(Math.min(...on.map((p) => shiftEndIn(p, now))));
         clockLeft.textContent = `فاضل ${Math.floor(left / 60)} ساعة و${left % 60} دقيقة على نهاية الشيفت`;
     } else {
-        clockLeft.textContent = 'الفريق كله بره المكتب دلوقتي';
+        clockLeft.textContent = 'الشيفت الرسمي: من 1 الضهر لـ 8 بالليل';
     }
     drawWallClock(now.h, now.m, now.s);
-    if (cardKey) {
-        const person = TEAM.find((p) => p.key === cardKey);
-        const isOn = person ? onShift(person, now) : false;
-        cardState.textContent = isOn ? 'في الشيفت دلوقتي' : 'بعيد عن الشيفت';
-        cardState.classList.toggle('is-off', !isOn);
-    }
 }
 
 tickClock();
@@ -1355,44 +1292,7 @@ function animate() {
         if (tween.t >= 1) tween.active = false;
     }
 
-    walkers.forEach((w) => {
-        const p = w.p;
-        if (w.mode === 'sit') {
-            w.timer -= dt;
-            p.human.update(dt, { seated: true, walking: false });
-            if (w.timer <= 0) startWalk(w);
-            return;
-        }
-        if (w.mode === 'stand') {
-            w.standTimer -= dt;
-            p.human.update(dt, { seated: false, walking: false });
-            if (w.standTimer <= 0) { w.mode = 'walk'; w.leg = 0; }
-            return;
-        }
-        if (w.mode === 'walk') {
-            const target = w.route[w.leg];
-            p.human.update(dt, { seated: false, walking: true, speed: 1 });
-            if (moveTowards(p.group, target, 1.05, dt)) {
-                w.leg += 1;
-                if (w.leg >= w.route.length) {
-                    w.mode = 'pause';
-                    w.pauseTimer = 2.5;
-                    p.human.setPose('stand');
-                }
-            }
-            return;
-        }
-        if (w.mode === 'pause') {
-            w.pauseTimer -= dt;
-            p.human.update(dt, { seated: false, walking: false });
-            if (w.pauseTimer <= 0) { w.mode = 'return'; w.leg = 0; }
-            return;
-        }
-        if (w.mode === 'return') {
-            p.human.update(dt, { seated: false, walking: true, speed: 1 });
-            if (moveTowards(p.group, p.home, 1.05, dt)) arriveHome(w);
-        }
-    });
+    TEAM.forEach((p) => p.human.update(dt, { seated: true, walking: false }));
 
     TEAM.forEach((p) => {
         p.label.position.set(p.group.position.x, p.group.position.y + 1.39, p.group.position.z);
