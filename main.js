@@ -1212,6 +1212,72 @@ function tickClock() {
 tickClock();
 setInterval(tickClock, 1000);
 
+/* ---------------------- تحريك الكاميرا بالأسهم ---------------------- */
+/* الأسهم بتحرك الكاميرا بنفس إحساس السحب بالماوس: كل ما تفضل دايس، الحركة تفضل ماشية.
+   ولو المؤشر جوّه أي صندوق كتابة (زي صندوق الطلب)، الأسهم ترجع لسلوكها العادي:
+   تحرك المؤشر جوه النص، ومش بتلمس الكاميرا. */
+const PAN_KEYS = new Set();
+const PAN_DIRS = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+
+function inTextEntry(el) {
+    if (!el || !el.tagName) return false;
+    const tag = el.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable === true;
+}
+
+function panSpeed(dt) {
+    const dist = camera.position.distanceTo(controls.target);
+    return THREE.MathUtils.clamp(dist * 0.18, 2.2, 13) * dt;
+}
+
+/* سرعة التحريك في المستوى (يمين/شمال، فوق/تحت) بوحدات في الثانية.
+   بنزودها بالتدريج وبنعملها تلاشي ناعم لما تسيب الزرار، فمفيش وقفة فجائية. */
+const panVel = new THREE.Vector2();
+
+const panRight = new THREE.Vector3();
+const panUp = new THREE.Vector3();
+const panMove = new THREE.Vector3();
+const panBefore = new THREE.Vector3();
+
+function applyPan(dx, dy) {
+    if (!dx && !dy) return;
+    panRight.setFromMatrixColumn(camera.matrix, 0);
+    panUp.setFromMatrixColumn(camera.matrix, 1);
+    panMove.set(0, 0, 0).addScaledVector(panRight, dx).addScaledVector(panUp, dy);
+
+    panBefore.copy(controls.target);
+    controls.target.add(panMove);
+    controls.target.x = THREE.MathUtils.clamp(controls.target.x, -24, 24);
+    controls.target.y = THREE.MathUtils.clamp(controls.target.y, 0.3, 6);
+    controls.target.z = THREE.MathUtils.clamp(controls.target.z, -16, 16);
+
+    /* بنحرّك الكاميرا بنفس الإزاحة اللي الهدف اتحركها فعلاً، فالزاوية بتفضل زي ما هي */
+    camera.position.add(panMove.subVectors(controls.target, panBefore));
+}
+
+window.addEventListener('keydown', (event) => {
+    const dir = PAN_DIRS[event.key];
+    if (!dir) return;
+    if (inTextEntry(event.target) || inTextEntry(document.activeElement)) return;
+    event.preventDefault();
+    if (PAN_KEYS.has(event.key)) return;
+    PAN_KEYS.add(event.key);
+    tween.active = false;
+    /* دفعة ابتدائية صغيرة للسرعة عشان أول لحظة تبان، والباقي بيتبني بالتدريج */
+    const kick = panSpeed(1) * 0.4;
+    panVel.x += dir[0] * kick;
+    panVel.y += dir[1] * kick;
+}, { capture: true });
+
+window.addEventListener('keyup', (event) => {
+    if (PAN_DIRS[event.key]) PAN_KEYS.delete(event.key);
+}, { capture: true });
+
+window.addEventListener('blur', () => PAN_KEYS.clear());
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) PAN_KEYS.clear();
+});
+
 /* ---------------------------- التفاعل ---------------------------- */
 
 const raycaster = new THREE.Raycaster();
@@ -1316,6 +1382,25 @@ function animate() {
         controls.target.lerpVectors(tween.fromTarget, tween.toTarget, k);
         if (tween.t >= 1) tween.active = false;
     }
+
+    /* تحريك الكاميرا بالأسهم: تسريع ناعم وإسهال، وخطوة مربوطة بالوقت مش بعدد الفريمات */
+    let dirX = 0;
+    let dirY = 0;
+    if (PAN_KEYS.has('ArrowLeft')) dirX -= 1;
+    if (PAN_KEYS.has('ArrowRight')) dirX += 1;
+    if (PAN_KEYS.has('ArrowUp')) dirY += 1;
+    if (PAN_KEYS.has('ArrowDown')) dirY -= 1;
+    if (dirX || dirY) {
+        const len = Math.hypot(dirX, dirY);
+        const speed = panSpeed(1);
+        const ease = 1 - Math.exp(-dt * 9);
+        panVel.x += ((dirX / len) * speed - panVel.x) * ease;
+        panVel.y += ((dirY / len) * speed - panVel.y) * ease;
+    } else if (panVel.lengthSq() > 0) {
+        panVel.multiplyScalar(Math.exp(-dt * 6.5));
+        if (panVel.lengthSq() < 0.0025) panVel.set(0, 0);
+    }
+    if (panVel.x || panVel.y) applyPan(panVel.x * dt, panVel.y * dt);
 
     TEAM.forEach((p) => p.human.update(dt, { seated: true, walking: false }));
 
