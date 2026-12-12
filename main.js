@@ -832,9 +832,19 @@ const TEAM = [
         deskX: 2.2, deskZ: -1.2, accent: '#8f96a3',
         look: { skin: '#cf9a70', hair: '#2b2b2b', shirt: '#3f4a5c', trouser: '#2b2f35', hairStyle: 'short' },
         shift: [9 * 60, 18 * 60], shiftText: 'الدوام · من 9 الصبح لـ 6 بالليل',
+        flow: 'مستر ياسر مدير المكتب والموارد البشرية، وبيشتغل تحت إدارة المساعد: بيظبط الحضور والشيفتات وطلبات الفريق، والقرار النهائي في الشغل عند المساعد.',
         tasks: [['متابعة الحضور والشيفتات', 'شغال عليه'], ['طلبات الفريق والمشتريات', 'شغال عليه'], ['تنظيم اجتماعات الأسبوع', 'خلص'], ['تقييم الأداء الشهري', 'مستني']],
     },
 ];
+
+/* الأدمن: المساعد هو اللي بيدير المكتب والفريق كله.
+   مستر ياسر فضل مكانه كمدير المكتب والموارد البشرية، وبيشتغل تحت إدارة المساعد. */
+const ADMIN = {
+    name: 'المساعد',
+    badge: 'أدمن الموقع',
+    role: 'مدير المكتب · بيدير الفريق كله',
+    line: 'بيوزّع الشغل، بيتبعه، وبيعتمد التسليم النهائي. مستر ياسر بيدير المكتب والموارد البشرية تحت إدارته.',
+};
 
 const meetingGroup = meetingRoom();
 meetingGroup.position.set(0.0, 0, 9.0);
@@ -884,7 +894,7 @@ world.add(ownerDesk);
 const ownerChair = createChair();
 ownerChair.position.set(14.0, 0, 5.05);
 world.add(ownerChair);
-const ownerLabel = pillSprite('مكتبك أنت', 'المساعد بيدير الشغل من هنا', 0.8);
+const ownerLabel = pillSprite('مكتب الأدمن', 'المساعد بيدير الفريق كله من هنا', 0.86);
 ownerLabel.position.set(14.0, 2.2, 4.6);
 world.add(ownerLabel);
 const ownerLounge = lounge();
@@ -978,7 +988,7 @@ TEAM.forEach((p) => { VIEWS[p.key] = personView(p); });
 
 const NAV_ORDER = ['overview', 'myoffice', 'content', 'design', 'video', 'social', 'ai', ...TEAM.map((p) => p.key), 'meeting', 'coffee'];
 const NAV_LABEL = {
-    overview: 'المكتب كله', myoffice: 'مكتبك', content: 'غرفة المحتوى', design: 'غرفة التصميم',
+    overview: 'المكتب كله', myoffice: 'مكتب الأدمن', content: 'غرفة المحتوى', design: 'غرفة التصميم',
     video: 'غرفة المونتاج', social: 'غرفة السوشيال', ai: 'غرفة الذكاء الاصطناعي',
     meeting: 'غرفة الاجتماعات', coffee: 'ركن القهوة',
 };
@@ -1117,6 +1127,15 @@ const STAGES = [
     { key: 'review', label: 'مراجعة محمد' },
     { key: 'deliver', label: 'تسليم للمساعد' },
 ];
+
+const adminName = document.getElementById('admin-name');
+const adminBadge = document.getElementById('admin-badge');
+const adminRole = document.getElementById('admin-role');
+const adminLine = document.getElementById('admin-line');
+if (adminName) adminName.textContent = ADMIN.name;
+if (adminBadge) adminBadge.textContent = ADMIN.badge;
+if (adminRole) adminRole.textContent = ADMIN.role;
+if (adminLine) adminLine.textContent = ADMIN.line;
 
 const cardEl = document.getElementById('card');
 const cardState = document.getElementById('card-state');
