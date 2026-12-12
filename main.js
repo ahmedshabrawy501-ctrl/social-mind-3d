@@ -27,7 +27,7 @@ controls.target.set(0, 0.9, 0.2);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.minDistance = 3;
-controls.maxDistance = 40;
+controls.maxDistance = 62;
 controls.maxPolarAngle = Math.PI * 0.49;
 controls.minPolarAngle = 0.12;
 controls.panSpeed = 0.7;
@@ -469,7 +469,7 @@ function bookshelf(x, z) {
 
 function meetingRoom() {
     const g = new THREE.Group();
-    g.position.set(7.6, 0, 4.6);
+    g.position.set(8.2, 0, 6.4);
 
     const solidMat = mat('#e7e0d4', { roughness: 0.95 });
     const glassMat = new THREE.MeshStandardMaterial({ color: '#cfe2e4', transparent: true, opacity: 0.2, roughness: 0.1, metalness: 0.05 });
@@ -547,7 +547,7 @@ function meetingRoom() {
 
 function coffeeCorner() {
     const g = new THREE.Group();
-    g.position.set(-10.3, 0, 3.4);
+    g.position.set(-10.8, 0, 5.2);
 
     const counter = box(3.4, 1.0, 0.95, '#cbbda6', { roughness: 0.7 });
     counter.position.set(0, 0.5, 0);
@@ -612,7 +612,7 @@ function coffeeCorner() {
 
 function lounge() {
     const g = new THREE.Group();
-    g.position.set(0.2, 0, 1.2);
+    g.position.set(-2.2, 0, 4.4);
 
     const sofaMat = mat('#5f6f74', { roughness: 0.95 });
     const seat = box(2.6, 0.42, 0.95, sofaMat);
@@ -681,12 +681,14 @@ function acousticWall(x, z) {
     }
 }
 
-ceilingLight(-9.2, -4.6);
-ceilingLight(-3.1, -4.6);
-ceilingLight(3.1, -4.6);
-ceilingLight(9.2, -4.6);
-ceilingLight(-6.0, 2.2);
-ceilingLight(9.0, 0.6);
+ceilingLight(-9.6, -4.4);
+ceilingLight(-3.4, -4.4);
+ceilingLight(2.8, -4.4);
+ceilingLight(9.0, -4.4);
+ceilingLight(-8.2, 1.4);
+ceilingLight(-1.8, 1.4);
+ceilingLight(6.5, 1.4);
+ceilingLight(-1.5, 5.0);
 acousticWall(3.1, ROOM.minZ + 0.2);
 world.add(plant(-12.3, -1.2, 1.0));
 world.add(plant(12.2, -1.6, 0.95));
@@ -698,28 +700,28 @@ world.add(plant(-0.2, -7.9, 0.8));
 const TEAM = [
     {
         short: 'ياسمين', key: 'yasmin', stage: 'content', name: 'ياسمين عبد الرحمن', role: 'محررة محتوى',
-        deskX: -9.2, deskZ: -6.3, accent: '#8ec0d0',
+        deskX: -9.6, deskZ: -6.6, accent: '#8ec0d0',
         look: { skin: '#e2b394', hair: '#2b2019', shirt: '#4f8d80', trouser: '#39414a', hairStyle: 'bun' },
         shift: [9 * 60, 21 * 60], shiftText: 'الشيفت النهاري · من 9 الصبح لـ 9 بالليل',
         tasks: [['كتابة كابشنات السوشيال', 'شغال عليه'], ['سكربتات الريلز', 'شغال عليه'], ['مراجعة لغة البوستات', 'خلص'], ['جدول النشر الأسبوعي', 'مستني المراجعة']],
     },
     {
         short: 'كريم', key: 'karim', stage: 'design', name: 'كريم منصور', role: 'مصمم جرافيك',
-        deskX: -3.1, deskZ: -6.3, accent: '#d6b478',
+        deskX: -3.2, deskZ: -6.6, accent: '#d6b478',
         look: { skin: '#c78d63', hair: '#1e1915', shirt: '#33465e', trouser: '#2e3138', hairStyle: 'short' },
         shift: [21 * 60, 9 * 60], shiftText: 'الشيفت الليلي · من 9 بالليل لـ 9 الصبح',
         tasks: [['تصميمات بوستات السوشيال', 'شغال عليه'], ['بانرات الحملة الجديدة', 'شغال عليه'], ['تعديلات بعد المراجعة', 'مستني المراجعة']],
     },
     {
         short: 'مروان', key: 'marwan', stage: 'video', name: 'مروان فتحي', role: 'مونتير فيديو',
-        deskX: 3.1, deskZ: -6.3, accent: '#b98a9a',
+        deskX: 3.2, deskZ: -6.6, accent: '#b98a9a',
         look: { skin: '#a9714b', hair: '#171310', shirt: '#6b4356', trouser: '#31343a', hairStyle: 'short' },
         shift: [21 * 60, 9 * 60], shiftText: 'الشيفت الليلي · من 9 بالليل لـ 9 الصبح',
         tasks: [['مونتاج ريلز الأسبوع', 'شغال عليه'], ['تصحيح ألوان حلقة العميل', 'شغال عليه'], ['ساوند ديزاين', 'خلص'], ['تصدير النسخ النهائية', 'مستني المراجعة']],
     },
     {
         short: 'أحمد', key: 'ahmed', stage: 'ai', name: 'أحمد شبراوي', role: 'أخصائي ذكاء اصطناعي',
-        deskX: 3.1, deskZ: -0.9, accent: '#7fa8b8',
+        deskX: 9.6, deskZ: -6.6, accent: '#7fa8b8',
         look: { skin: '#d3a07a', hair: '#221a14', shirt: '#4b5f4a', trouser: '#33383d', hairStyle: 'short' },
         shift: [0, 24 * 60], shiftText: 'متاح على طول · بيرد على الفريق في أي وقت',
         flow: 'أحمد مسؤول الذكاء الاصطناعي في المكتب: بيجهّز البرومبتات والأتمتة، وشغله بيعدّي على محمد زي باقي الفريق قبل التسليم.',
@@ -727,7 +729,7 @@ const TEAM = [
     },
     {
         short: 'محمد', key: 'mohamed', stage: 'review', name: 'محمد', role: 'مدير حسابات العملاء',
-        deskX: -9.2, deskZ: -0.9, accent: '#c9a15f',
+        deskX: -9.6, deskZ: -0.2, accent: '#c9a15f',
         look: { skin: '#c98f63', hair: '#211a14', shirt: '#7d3f4a', trouser: '#3a3d44', hairStyle: 'short' },
         shift: [10 * 60, 19 * 60], shiftText: 'الدوام · من 10 الصبح لـ 7 بالليل',
         flow: 'كل شغل الفريق بيعدّي عليه الأول: بيراجعه، وبيكتب الملاحظات، وبعد كده بيسلّمه للمساعد اللي بيدير الموقع.',
@@ -735,14 +737,22 @@ const TEAM = [
     },
     {
         short: 'دينا', key: 'dina', stage: 'content', name: 'دينا مصطفى', role: 'باحثة أدوات ومواقع مجانية',
-        deskX: -3.1, deskZ: -0.9, accent: '#9db98a',
+        deskX: -3.2, deskZ: -0.2, accent: '#9db98a',
         look: { skin: '#dda882', hair: '#241a13', shirt: '#5b7a5f', trouser: '#343a3f', hairStyle: 'bun' },
         shift: [10 * 60, 19 * 60], shiftText: 'الدوام · من 10 الصبح لـ 7 بالليل',
         tasks: [['أدوات تصميم مجانية', 'شغال عليه'], ['بدائل مجانية للبرامج المدفوعة', 'شغال عليه'], ['مواقع ستوك مجانية', 'خلص'], ['تقييم الأدوات واختبارها', 'شغال عليه']],
     },
     {
+        short: 'مريم', key: 'mariam', stage: 'publish', name: 'مريم', role: 'مسؤولة السوشيال ميديا',
+        deskX: 3.2, deskZ: -0.2, accent: '#c98fb0',
+        look: { skin: '#dda882', hair: '#241a13', shirt: '#7a4f70', trouser: '#343a3f', hairStyle: 'bun' },
+        shift: [10 * 60, 19 * 60], shiftText: 'الدوام · من 10 الصبح لـ 7 بالليل',
+        flow: 'مريم مسؤولة السوشيال ميديا: بتاخد المحتوى والتصميم الجاهز، بتجهّز البوست، بتظبط جدول النشر، وبعدها بتنشر على صفحات الفيسبوك.',
+        tasks: [['جدولة بوستات الفيسبوك', 'شغال عليه'], ['نشر حملة الأسبوع', 'شغال عليه'], ['رد على تعليقات الصفحة', 'خلص'], ['تقرير تفاعل الصفحة', 'مستني المراجعة']],
+    },
+    {
         short: 'ياسر', key: 'yasser', stage: 'review', name: 'مستر ياسر', role: 'مدير المكتب والموارد البشرية',
-        deskX: 9.2, deskZ: -0.9, accent: '#8f96a3',
+        deskX: 9.6, deskZ: -0.2, accent: '#8f96a3',
         look: { skin: '#cf9a70', hair: '#2b2b2b', shirt: '#3f4a5c', trouser: '#2b2f35', hairStyle: 'short' },
         shift: [9 * 60, 18 * 60], shiftText: 'الدوام · من 9 الصبح لـ 6 بالليل',
         tasks: [['متابعة الحضور والشيفتات', 'شغال عليه'], ['طلبات الفريق والمشتريات', 'شغال عليه'], ['تنظيم اجتماعات الأسبوع', 'خلص'], ['تقييم الأداء الشهري', 'مستني']],
@@ -805,10 +815,11 @@ const COFFEE = [new THREE.Vector3(-8.4, 0, 3.0)];
 const MEETING = [new THREE.Vector3(6.0, 0, 1.4), new THREE.Vector3(6.2, 0, 4.2)];
 
 const ROUTES = {
-    marwan: [new THREE.Vector3(3.1, 0, -3.6), new THREE.Vector3(-1.0, 0, 1.6), new THREE.Vector3(-8.4, 0, 2.4)],
-    dina: [new THREE.Vector3(-3.1, 0, 2.0), new THREE.Vector3(-8.2, 0, 3.2)],
-    ahmed: [new THREE.Vector3(1.2, 0, 0.6), new THREE.Vector3(-4.6, 0, 0.6)],
-    mohamed: [new THREE.Vector3(-7.4, 0, -2.0), new THREE.Vector3(-4.4, 0, -2.0), new THREE.Vector3(-3.1, 0, -3.4)],
+    marwan: [new THREE.Vector3(3.2, 0, -3.4), new THREE.Vector3(-1.0, 0, 1.2), new THREE.Vector3(-7.6, 0, 3.6)],
+    ahmed: [new THREE.Vector3(9.6, 0, -3.4), new THREE.Vector3(0.2, 0, -3.4)],
+    mohamed: [new THREE.Vector3(-9.6, 0, -3.4), new THREE.Vector3(-3.0, 0, -3.4), new THREE.Vector3(1.2, 0, -3.4)],
+    dina: [new THREE.Vector3(-3.2, 0, 1.6), new THREE.Vector3(-6.8, 0, 3.6)],
+    mariam: [new THREE.Vector3(3.2, 0, 1.6), new THREE.Vector3(0.6, 0, 1.2)],
 };
 
 const walkers = TEAM.map((p, i) => ({
@@ -851,9 +862,9 @@ function personView(p) {
 }
 
 const VIEWS = {
-    overview: { pos: new THREE.Vector3(19.6, 18.4, 24.2), target: new THREE.Vector3(0.2, 0.3, 1.0) },
-    meeting: { pos: new THREE.Vector3(6.5, 3.4, 11.9), target: new THREE.Vector3(7.6, 0.95, 4.6) },
-    coffee: { pos: new THREE.Vector3(-7.9, 2.3, 10.6), target: new THREE.Vector3(-10.5, 1.0, 3.5) },
+    overview: { pos: new THREE.Vector3(9.8, 26.2, 31.8), target: new THREE.Vector3(2.6, 0.0, 1.2) },
+    meeting: { pos: new THREE.Vector3(7.0, 3.6, 13.4), target: new THREE.Vector3(8.2, 0.95, 6.4) },
+    coffee: { pos: new THREE.Vector3(-8.4, 2.4, 12.4), target: new THREE.Vector3(-11.0, 1.0, 5.2) },
 };
 TEAM.forEach((p) => { VIEWS[p.key] = personView(p); });
 
@@ -916,6 +927,7 @@ function goTo(key) {
 const STAGES = [
     { key: 'content', label: 'محتوى' },
     { key: 'design', label: 'تصميم' },
+    { key: 'publish', label: 'نشر' },
     { key: 'ai', label: 'ذكاء اصطناعي' },
     { key: 'video', label: 'مونتاج' },
     { key: 'review', label: 'مراجعة محمد' },
@@ -1175,7 +1187,7 @@ function animate() {
 
     TEAM.forEach((p) => {
         p.label.position.set(p.group.position.x, p.group.position.y + 1.39, p.group.position.z);
-        sizeLabel(p.label, 0.16, 0.78, 0.019);
+        sizeLabel(p.label, 0.16, 0.8, 0.019);
     });
     hotspots.forEach((group) => sizeLabel(group.userData.tag, 0.24, 0.8, 0.03));
 
