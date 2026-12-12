@@ -1384,68 +1384,126 @@ requestAnimationFrame(() => {
 });
 
 
-/* ---------------------------- صندوق مهام الزائر ---------------------------- */
+/* ------------------------ اطلب شغل: بيوصل للمساعد على طول ------------------------ */
 
-const TASKS_KEY = 'socialmind-tasks-v1';
-const taskForm = document.getElementById('tasks-form');
-const taskInput = document.getElementById('task-input');
-const taskList = document.getElementById('tasks-list');
+/* الصفحة ثابتة على GitHub Pages، فمفيش سيرفر بيستقبل الطلبات.
+   الطلب بيتبعت POST على topic خاص على ntfy.sh (خدمة استقبال عامة، من غير حساب)،
+   والمساعد بيقرا الـ topic ده وبياخد الطلب. الرد بيرجع برقم الرسالة، فلو الإرسال
+   فشل الصفحة بتقول كده وبتسيب الكلام في الصندوق — مفيش طلب بيضيع في السكات. */
+const REQ_TOPIC = 'smind3d-tasks-8f3a1c9b7e5d4a2c';
+const REQ_ENDPOINT = `https://ntfy.sh/${REQ_TOPIC}`;
+const REQ_KEY = 'sm3d-9c41f7';
+const REQ_LOG = 'socialmind-requests-v1';
+const REQ_DRAFT = 'socialmind-request-draft-v1';
 
-function readTasks() {
+const requestForm = document.getElementById('request-form');
+const requestWho = document.getElementById('request-who');
+const requestText = document.getElementById('request-text');
+const requestSend = document.getElementById('request-send');
+const requestState = document.getElementById('request-state');
+const requestList = document.getElementById('request-list');
+
+const REQ_WHO = [
+    { key: 'me', label: 'أنا (المدير)' },
+    ...TEAM.map((p) => ({ key: p.key, label: `${p.short} — ${p.role}` })),
+    { key: 'any', label: 'أي حد من الفريق' },
+];
+
+REQ_WHO.forEach((o) => {
+    const opt = document.createElement('option');
+    opt.value = o.key;
+    opt.textContent = o.label;
+    requestWho.appendChild(opt);
+});
+
+function readLog() {
     try {
-        const raw = JSON.parse(localStorage.getItem(TASKS_KEY) || '[]');
-        return Array.isArray(raw) ? raw.filter((t) => typeof t === 'string') : [];
+        const raw = JSON.parse(localStorage.getItem(REQ_LOG) || '[]');
+        return Array.isArray(raw) ? raw.slice(-8) : [];
     } catch (error) {
         return [];
     }
 }
 
-function saveTasks(list) {
-    try {
-        localStorage.setItem(TASKS_KEY, JSON.stringify(list));
-    } catch (error) {
-        /* التخزين مقفول في المتصفح ده */
-    }
+function saveLog(list) {
+    try { localStorage.setItem(REQ_LOG, JSON.stringify(list.slice(-8))); } catch (error) { /* التخزين مقفول */ }
 }
 
-function renderTasks() {
-    const list = readTasks();
-    taskList.innerHTML = '';
-    if (!list.length) {
+function setState(text, kind) {
+    requestState.textContent = text;
+    requestState.className = 'request-state' + (kind ? ` is-${kind}` : '');
+}
+
+function renderLog() {
+    const list = readLog();
+    requestList.innerHTML = '';
+    list.slice().reverse().forEach((item) => {
         const li = document.createElement('li');
-        li.className = 'tasks-empty';
-        li.textContent = 'مفيش مهام لسه. اكتب أول مهمة فوق.';
-        taskList.appendChild(li);
-        return;
-    }
-    list.forEach((text, index) => {
-        const li = document.createElement('li');
-        const span = document.createElement('span');
-        span.textContent = text;
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.textContent = '×';
-        del.setAttribute('aria-label', 'امسح المهمة');
-        del.addEventListener('click', () => {
-            const next = readTasks();
-            next.splice(index, 1);
-            saveTasks(next);
-            renderTasks();
-        });
-        li.append(span, del);
-        taskList.appendChild(li);
+        const head = document.createElement('span');
+        head.className = 'request-item-head';
+        head.textContent = `${item.who} · ${item.time}`;
+        const body = document.createElement('span');
+        body.className = 'request-item-body';
+        body.textContent = item.text;
+        li.append(head, body);
+        requestList.appendChild(li);
     });
 }
 
-taskForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const text = taskInput.value.trim();
-    if (!text) return;
-    const list = readTasks();
-    list.push(text.slice(0, 160));
-    saveTasks(list);
-    taskInput.value = '';
-    renderTasks();
+function localStamp() {
+    const now = cairoNow();
+    return `${String(now.h).padStart(2, '0')}:${String(now.m).padStart(2, '0')}`;
+}
+
+try {
+    const draft = localStorage.getItem(REQ_DRAFT);
+    if (draft) requestText.value = draft;
+} catch (error) { /* التخزين مقفول */ }
+
+requestText.addEventListener('input', () => {
+    try { localStorage.setItem(REQ_DRAFT, requestText.value); } catch (error) { /* التخزين مقفول */ }
 });
 
-renderTasks();
+requestForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const text = requestText.value.trim();
+    if (!text) {
+        setState('اكتب الطلب الأول.', 'err');
+        requestText.focus();
+        return;
+    }
+    const who = REQ_WHO.find((o) => o.key === requestWho.value) || REQ_WHO[0];
+    const stamp = localStamp();
+    const payload = [
+        'SM3D-TASK',
+        `key: ${REQ_KEY}`,
+        `الشخص: ${who.label}`,
+        `الطلب: ${text}`,
+        `الوقت: ${stamp}`,
+    ].join('\n');
+
+    requestSend.disabled = true;
+    setState('بيبعت…', 'wait');
+    try {
+        const res = await fetch(REQ_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: payload,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const log = readLog();
+        log.push({ who: who.label, text, time: stamp });
+        saveLog(log);
+        renderLog();
+        requestText.value = '';
+        try { localStorage.removeItem(REQ_DRAFT); } catch (error) { /* التخزين مقفول */ }
+        setState(`وصل الطلب ✓ (${stamp})`, 'ok');
+    } catch (error) {
+        setState('الطلب مابعتش. اتأكد من النت واضغط "ابعت الطلب" تاني — الكلام زي ما هو في الصندوق.', 'err');
+    } finally {
+        requestSend.disabled = false;
+    }
+});
+
+renderLog();
+
