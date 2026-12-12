@@ -904,9 +904,16 @@ world.add(plant(20.6, 3.2, 1.0));
 world.add(bookshelf(12.2, 0.42));
 world.add(plant(7.4, 1.2, 0.9));
 
-/* ---------------------- الفريق قاعد على مكاتبه ---------------------- */
-/* مفيش حد بيسيب مكتبه ولا بيختفي في أي وقت: الفريق كله قاعد في المشهد على طول.
-   الشيفت (1 الضهر – 8 بالليل) معلومة في البار العلوي بس، ومش بتشيل حد من المشهد. */
+/* ---------------------- حضور الفريق حسب الشيفت ---------------------- */
+/* الشيفت بيشتغل زي الحقيقي: الفريق كله بيوصل 1 الضهر، بيشتغل لـ 8 بالليل، وبعدها بيمشي.
+   جوّه الشيفت الكل قاعد على مكتبه، وبرّه الشيفت المكتب بيفضى. */
+function updatePresence(now) {
+    TEAM.forEach((p) => {
+        const on = onShift(p, now);
+        p.group.visible = on;
+        p.label.visible = on;
+    });
+}
 
 /* ---------------------------- الكاميرا ---------------------------- */
 
@@ -1121,7 +1128,10 @@ function showCard(key) {
     const person = TEAM.find((p) => p.key === key);
     if (!person) return;
     cardKey = key;
-    cardState.textContent = 'قاعد على مكتبه دلوقتي';
+    const now = cairoNow();
+    const on = onShift(person, now);
+    cardState.textContent = on ? 'في الشيفت دلوقتي' : 'بعيد عن الشيفت';
+    cardState.classList.toggle('is-off', !on);
     cardName.textContent = person.name;
     cardRole.textContent = person.role;
     cardFlow.textContent = person.flow || '';
@@ -1179,9 +1189,16 @@ function tickClock() {
         const left = Math.round(Math.min(...on.map((p) => shiftEndIn(p, now))));
         clockLeft.textContent = `فاضل ${Math.floor(left / 60)} ساعة و${left % 60} دقيقة على نهاية الشيفت`;
     } else {
-        clockLeft.textContent = 'الشيفت الرسمي: من 1 الضهر لـ 8 بالليل';
+        clockLeft.textContent = 'الفريق كله بره المكتب دلوقتي';
     }
+    updatePresence(now);
     drawWallClock(now.h, now.m, now.s);
+    if (cardKey) {
+        const person = TEAM.find((p) => p.key === cardKey);
+        const isOn = person ? onShift(person, now) : false;
+        cardState.textContent = isOn ? 'في الشيفت دلوقتي' : 'بعيد عن الشيفت';
+        cardState.classList.toggle('is-off', !isOn);
+    }
 }
 
 tickClock();
