@@ -20,7 +20,7 @@ renderer.setSize(stage0.w, stage0.h, false);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.26;
+renderer.toneMappingExposure = 1.32;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#080a0d');
@@ -468,7 +468,7 @@ function desk(x, z, accent) {
     const lampGlow = sphere(0.045, '#fff6e2', { emissive: '#ffd9a0', emissiveIntensity: 2.2 });
     lampGlow.position.set(1.07, 1.25, -0.29);
     g.add(lampGlow);
-    const deskLight = new THREE.PointLight('#ffcf9a', 4.5, 4.6, 2);
+    const deskLight = new THREE.PointLight('#ffcf9a', 6.0, 5.0, 2);
     deskLight.position.set(1.02, 1.2, -0.2);
     g.add(deskLight);
 
