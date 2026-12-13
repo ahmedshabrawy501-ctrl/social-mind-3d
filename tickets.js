@@ -44,7 +44,9 @@ function write(state) {
     }
 }
 
-export function createLedger() {
+export function createLedger(options = {}) {
+    /* مفتاح اليوم: يوم الحديقة، ولو مش متحدد بنستخدم تاريخ القاهرة */
+    const keyOf = typeof options.keyProvider === 'function' ? options.keyProvider : dayKey;
     const state = read();
     const subs = [];
 
@@ -53,7 +55,7 @@ export function createLedger() {
         while (keys.length > TICKETS.keepDays) delete state.days[keys.shift()];
     }
 
-    function day(key = dayKey()) {
+    function day(key = keyOf()) {
         if (!state.days[key]) state.days[key] = emptyDay();
         return state.days[key];
     }
@@ -70,7 +72,7 @@ export function createLedger() {
         return {
             price: TICKETS.price,
             currency: TICKETS.currency,
-            key: dayKey(),
+            key: keyOf(),
             today: { ...d },
             inside: Math.max(0, d.in - d.out),
             days: listDays(),

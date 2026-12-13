@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createFarm } from './animals.js?v=44';
+import { createFarm } from './animals.js?v=46';
 
 /* ==========================================================================
  * حديقة الحياة البرية — التخطيط والمدخل والأقفاص وشباك التذاكر
@@ -464,7 +464,7 @@ export function buildZoo(scene, world) {
     group.add(boardMesh);
     bx(0, L.gateZ + 7.6, 48, 20, 1.2, '#0b131a', 17);
 
-    let lastState = { today: { in: 0, out: 0, revenue: 0 }, inside: 0, price: CONFIG.price, currency: CONFIG.currency };
+    let lastState = { today: { in: 0, out: 0, revenue: 0 }, inside: 0, price: CONFIG.price, currency: CONFIG.currency, day: 1 };
     function drawBoard() {
         const ctx = boardCanvas.getContext('2d');
         ctx.direction = 'rtl';
@@ -474,9 +474,12 @@ export function buildZoo(scene, world) {
         ctx.lineWidth = 6;
         ctx.strokeRect(6, 6, 500, 180);
         ctx.fillStyle = '#d8b45e';
-        ctx.font = '500 40px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';
-        ctx.textAlign = 'center';
+        ctx.font = '500 34px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';
+        ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
+        ctx.fillText(`يوم ${lastState.day ?? 1}`, 490, 34);
+        ctx.textAlign = 'center';
+        ctx.font = '500 40px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';
         ctx.fillText('داخل الحديقة دلوقتي', 256, 48);
         ctx.fillStyle = '#fff6e2';
         ctx.font = '700 86px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';

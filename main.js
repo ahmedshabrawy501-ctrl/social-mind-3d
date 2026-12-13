@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { buildZoo, CONFIG as ZOO } from './zoo.js?v=45';
-import { createLedger } from './tickets.js?v=45';
-import { createSky } from './sky.js?v=45';
+import { buildZoo, CONFIG as ZOO } from './zoo.js?v=46';
+import { createLedger } from './tickets.js?v=46';
+import { createSky } from './sky.js?v=46';
+import { createDayClock } from './dayclock.js?v=46';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)
@@ -86,7 +87,10 @@ sun.target = sunTarget;
 
 /* السما والإضاءة: ساعة واحدة بتحكم الاتنين */
 const sky = createSky({ scene, sun, fill, hemi, ambient, renderer });
-let timeOfDay = 0.62;   /* بعد الضهر شوية */
+
+/* ساعة الحديقة: هي اللي بتدير الوقت والنهار والليل ورقم اليوم */
+const dayClock = createDayClock();
+let timeOfDay = dayClock.time;
 sky.setTime(timeOfDay);
 
 /* ---------------------------- helpers ---------------------------- */
@@ -384,6 +388,12 @@ function animate() {
         shadowCam.updateProjectionMatrix();
     }
 
+    /* الوقت بيمشي، والسما والإضاءة بيتبعوه */
+    dayClock.update(dt);
+    timeOfDay = dayClock.time;
+    sky.setTime(timeOfDay);
+    tickDayPanel();
+
     zoo.update(dt, controls.target);
 
     controls.update();
@@ -443,7 +453,7 @@ if (loader) {
 /* ---------------------------- شباك التذاكر (الواجهة) ---------------------------- */
 
 /* السعر والعملة في tickets.js (TICKETS) — واللوحة هنا بتقرأ منهم */
-const ledger = createLedger();
+const ledger = createLedger({ keyProvider: () => dayClock.dayKey() });
 const $ = (id) => document.getElementById(id);
 
 const hudEls = {
@@ -466,6 +476,19 @@ function dayLabel(key) {
     return `${AR_DAY[wd] ?? wd} ${key.slice(8)}/${key.slice(5, 7)}`;
 }
 
+let lastClockText = '';
+function tickDayPanel() {
+    const text = dayClock.clockText();
+    if (text === lastClockText) return;
+    lastClockText = text;
+    const d = document.getElementById('t-day');
+    const c = document.getElementById('t-clock');
+    const p = document.getElementById('t-phase');
+    if (d) d.textContent = dayClock.dayLabel();
+    if (c) c.textContent = text;
+    if (p) p.textContent = dayClock.phaseAr();
+}
+
 ledger.subscribe((state) => {
     if (hudEls.price) hudEls.price.textContent = String(state.price);
     if (hudEls.cur) hudEls.cur.textContent = state.currency;
@@ -479,7 +502,7 @@ ledger.subscribe((state) => {
             .map((d) => `<div><span>${dayLabel(d.key)}</span><span>${d.in} د · ${d.revenue} ${state.currency}</span></div>`)
             .join('');
     }
-    zoo.setTicketState(state);
+    zoo.setTicketState({ ...state, day: dayClock.day });
 });
 
 $('btn-ticket')?.addEventListener('click', () => {
