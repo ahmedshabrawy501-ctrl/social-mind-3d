@@ -90,6 +90,10 @@ const sky = createSky({ scene, sun, fill, hemi, ambient, renderer });
 
 /* ساعة الحديقة: هي اللي بتدير الوقت والنهار والليل ورقم اليوم */
 const dayClock = createDayClock();
+
+/* ?tod=0.9 — بتفتح الصفحة على وقت معين من اليوم (للتجربة وللعرض) */
+const todParam = Number(new URLSearchParams(location.search).get('tod'));
+if (Number.isFinite(todParam) && todParam >= 0 && todParam < 1) dayClock.setTime(todParam);
 let timeOfDay = dayClock.time;
 sky.setTime(timeOfDay);
 

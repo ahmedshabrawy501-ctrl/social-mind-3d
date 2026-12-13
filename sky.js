@@ -79,14 +79,14 @@ export function createSky({ scene, sun, fill, hemi, ambient, renderer }) {
     const NIGHT = {
         zenith: new THREE.Color('#05070d'),
         horizon: new THREE.Color('#141d2b'),
-        sun: new THREE.Color('#9fb6d6'),
-        fog: new THREE.Color('#0d141d'),
-        hemiSky: new THREE.Color('#2a3b52'),
-        hemiGround: new THREE.Color('#0a0c10'),
-        ambient: 0.16,
-        hemi: 0.5,
-        sunI: 0.25,
-        exposure: 1.15,
+        sun: new THREE.Color('#a8c0e0'),
+        fog: new THREE.Color('#0f1722'),
+        hemiSky: new THREE.Color('#34486a'),
+        hemiGround: new THREE.Color('#0d1116'),
+        ambient: 0.24,
+        hemi: 0.72,
+        sunI: 0.5,
+        exposure: 1.2,
     };
     const DAWN = {
         zenith: new THREE.Color('#243a5e'),

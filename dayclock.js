@@ -91,9 +91,15 @@ export function createDayClock() {
     });
     window.addEventListener('beforeunload', save);
 
+    function setTime(t) {
+        state.time = ((t % 1) + 1) % 1;
+        save();
+    }
+
     return {
         update,
         save,
+        setTime,
         clockText,
         phase,
         phaseAr,
