@@ -402,7 +402,7 @@ function animate() {
         shadowCam.updateProjectionMatrix();
     }
 
-    zoo.update(dt);
+    zoo.update(dt, controls.target);
 
     controls.update();
     renderer.render(scene, camera);

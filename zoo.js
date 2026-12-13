@@ -43,22 +43,44 @@ const ZONES = {
     marine: { ar: 'الحيوانات البحرية', en: 'MARINE', floor: '#6f7d84', fence: '#5d6a72' },
 };
 
-/* كل نوع في قائمة منطقته: الترتيب عادي ثم مفترس ثم بحري */
-const SPECIES = [
-    [{ ar: 'الزرافة', en: 'GIRAFFE' }, { ar: 'الحمار الوحشي', en: 'ZEBRA' }, { ar: 'الفيل', en: 'ELEPHANT' }, { ar: 'الغزال', en: 'GAZELLE' }, { ar: 'الجمل', en: 'CAMEL' }, { ar: 'النعامة', en: 'OSTRICH' }, { ar: 'وحيد القرن', en: 'RHINO' }],
-    [{ ar: 'الأنتيلوب', en: 'ANTELOPE' }, { ar: 'الكنغر', en: 'KANGAROO' }, { ar: 'البيسون', en: 'BISON' }, { ar: 'الأيل', en: 'DEER' }, { ar: 'الموظ', en: 'MOOSE' }, { ar: 'فرس النهر', en: 'HIPPO' }, { ar: 'الخنزير البري', en: 'WARTHOG' }],
-    [{ ar: 'اللاما', en: 'LLAMA' }, { ar: 'الألبكة', en: 'ALPACA' }, { ar: 'التابير', en: 'TAPIR' }, { ar: 'الأوكابي', en: 'OKAPI' }, { ar: 'الوعل', en: 'IBEX' }, { ar: 'المها', en: 'ORYX' }, { ar: 'الجاموس', en: 'BUFFALO' }],
-    [{ ar: 'الأسد', en: 'LION' }, { ar: 'النمر', en: 'TIGER' }, { ar: 'الفهد', en: 'CHEETAH' }, { ar: 'الضبع', en: 'HYENA' }, { ar: 'الذئب', en: 'WOLF' }, { ar: 'الدب', en: 'BEAR' }, { ar: 'التمساح', en: 'CROCODILE' }],
-    [{ ar: 'اليغور', en: 'JAGUAR' }, { ar: 'الوشق', en: 'LYNX' }, { ar: 'الكوبرا', en: 'COBRA' }, { ar: 'النمر المرقط', en: 'LEOPARD' }, { ar: 'الفهد الأسود', en: 'PANTHER' }, { ar: 'ابن آوى', en: 'JACKAL' }, { ar: 'الثعلب', en: 'FOX' }],
-    [{ ar: 'الدلفين', en: 'DOLPHIN' }, { ar: 'القرش', en: 'SHARK' }, { ar: 'الفقمة', en: 'SEAL' }, { ar: 'السلحفاة البحرية', en: 'SEA TURTLE' }, { ar: 'الأخطبوط', en: 'OCTOPUS' }, { ar: 'الحوت', en: 'WHALE' }, { ar: 'الفظ', en: 'WALRUS' }],
-    [{ ar: 'أسد البحر', en: 'SEA LION' }, { ar: 'البطريق', en: 'PENGUIN' }, { ar: 'الشفنين', en: 'MANTA RAY' }, { ar: 'قنديل البحر', en: 'JELLYFISH' }, { ar: 'نجم البحر', en: 'STARFISH' }, { ar: 'السلطعون', en: 'CRAB' }, { ar: 'السمكة المنتفخة', en: 'PUFFERFISH' }],
-];
-
-/* الأنواع متجمعة بالمنطقة: 21 عادية، 14 مفترسة، 14 بحرية */
+/* 30 نوع عندهم موديلات حقيقية (CC0 من gobkit.com): عادي ثم مفترس ثم بحري */
 const ZONE_SPECIES = {
-    herbivore: [...SPECIES[0], ...SPECIES[1], ...SPECIES[2]],
-    predator: [...SPECIES[3], ...SPECIES[4]],
-    marine: [...SPECIES[5], ...SPECIES[6]],
+    herbivore: [
+        { ar: 'الفيل', en: 'ELEPHANT', file: 'Elephant' },
+        { ar: 'الحمار الوحشي', en: 'ZEBRA', file: 'Zebra' },
+        { ar: 'وحيد القرن', en: 'RHINO', file: 'Rhino' },
+        { ar: 'فرس النهر', en: 'HIPPO', file: 'Hippo' },
+        { ar: 'الأيل', en: 'DEER', file: 'Doe' },
+        { ar: 'الحصان', en: 'HORSE', file: 'PalominoHorse' },
+        { ar: 'الماعز', en: 'GOAT', file: 'Goat' },
+        { ar: 'الكبش', en: 'RAM', file: 'MerinoRam' },
+        { ar: 'الخنزير البري', en: 'BOAR', file: 'WildBoar' },
+        { ar: 'الإيلاند', en: 'ELAND', file: 'Eland' },
+        { ar: 'النعامة', en: 'OSTRICH', file: 'Ostrich' },
+        { ar: 'الكوالا', en: 'KOALA', file: 'Koala' },
+    ],
+    predator: [
+        { ar: 'الأسد', en: 'LION', file: 'Lion' },
+        { ar: 'النمر', en: 'TIGER', file: 'Tiger' },
+        { ar: 'النمر السومطري', en: 'SUMATRAN_TIGER', file: 'SumatranTiger' },
+        { ar: 'الثعلب', en: 'FOX', file: 'Fox' },
+        { ar: 'الدينجو', en: 'DINGO', file: 'Dingo' },
+        { ar: 'شيطان تسمانيا', en: 'TASMANIAN_DEVIL', file: 'TasmanianDevil' },
+        { ar: 'العقرب', en: 'SCORPION', file: 'Scorpion' },
+        { ar: 'بومة الحظيرة', en: 'BARN_OWL', file: 'BarnOwl' },
+        { ar: 'النسر', en: 'EAGLE', file: 'Eagle' },
+        { ar: 'البوم', en: 'OWL', file: 'Owl' },
+        { ar: 'طائر الفرقاط', en: 'FRIGATEBIRD', file: 'Frigatebird' },
+        { ar: 'الجرذ', en: 'RAT', file: 'Rat' },
+    ],
+    marine: [
+        { ar: 'القرش', en: 'SHARK', file: 'Shark' },
+        { ar: 'الحوت', en: 'WHALE', file: 'Whale' },
+        { ar: 'الفقمة', en: 'SEAL', file: 'Seal' },
+        { ar: 'البطريق', en: 'PENGUIN', file: 'Penguin' },
+        { ar: 'قنديل البحر', en: 'JELLYFISH', file: 'Jellyfish' },
+        { ar: 'السمكة المنتفخة', en: 'FUGU', file: 'Fugu' },
+    ],
 };
 
 /* ------------------------------ أدوات صغيرة ------------------------------ */
@@ -555,8 +577,8 @@ export function buildZoo(scene, world) {
                 ball.push(M(tx, th + 4, tz, 16, 12, 16), i ? '#3f7a42' : '#356b3a');
                 ball.push(M(tx + 5, th + 1, tz - 4, 10, 8, 10), '#4a8a4a');
             }
-            const sx = cx + between(-30, 30);
-            const sz = cz + between(-30, 30);
+            const sx = cx - half + 34;
+            const sz = cz - half + 30;
             [[-8, -6], [8, -6], [-8, 6], [8, 6]].forEach(([ox, oz]) => tube(sx + ox, sz + oz, 0.9, 8, '#7a5c3c'));
             bx(sx, sz, 22, 1.6, 18, '#8a6a44', 8);
             bx(sx, sz, 20, 1.2, 16, '#6f5436', 9.6);
@@ -586,7 +608,7 @@ export function buildZoo(scene, world) {
         }
 
         penSign(cx, cz, side, species.ar, species.en);
-        farm.family(cx, cz, zone, species.en);
+        farm.family(cx, cz, zone, species);
         return index;
     }
 
@@ -703,7 +725,8 @@ export function buildZoo(scene, world) {
         t.target += (dir === 'out' ? -1 : 1) * (Math.PI * 2) / 3;
     }
 
-    function update(dt) {
+    function update(dt, focus) {
+        if (focus) farm.update(dt, focus);
         turnstiles.forEach((t) => {
             const d = t.target - t.group.rotation.y;
             if (Math.abs(d) > 0.001) t.group.rotation.y += d * Math.min(1, dt * 9);
