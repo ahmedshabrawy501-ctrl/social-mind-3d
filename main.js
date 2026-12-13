@@ -30,13 +30,13 @@ renderer.toneMappingExposure = 1.32;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#080a0d');
-scene.fog = new THREE.Fog('#080a0d', 140, 320);
+scene.fog = new THREE.Fog('#18242f', 90, 300);
 
 const camera = new THREE.PerspectiveCamera(stage0.w / stage0.h < 0.85 ? 58 : 44, stage0.w / stage0.h, 0.1, 900);
-camera.position.set(22, 13, 30);
+camera.position.set(24, 14, 32);
 
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0, 3.2, 0);
+controls.target.set(0, 4, 0);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.minDistance = 3;
@@ -47,6 +47,32 @@ controls.panSpeed = 0.7;
 controls.rotateSpeed = 0.5;
 controls.zoomSpeed = 0.85;
 controls.update();
+
+/* ---------------------------- السما ---------------------------- */
+
+/* سما متدرجة: غامقة فوق وبتفتح عند الأفق، والضباب بنفس لون الأفق
+   عشان الأرض تذوب في السما من غير خط قاطع. */
+const sky = (() => {
+    const c = document.createElement('canvas');
+    c.width = 2;
+    c.height = 256;
+    const ctx = c.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, '#05070a');
+    grad.addColorStop(0.42, '#0b131b');
+    grad.addColorStop(0.52, '#18242f');
+    grad.addColorStop(1, '#18242f');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 2, 256);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(600, 32, 24),
+        new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false }),
+    );
+    scene.add(mesh);
+    return mesh;
+})();
 
 /* ---------------------------- lights ---------------------------- */
 
