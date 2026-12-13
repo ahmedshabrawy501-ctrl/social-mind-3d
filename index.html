@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>سوشيال مايند · مكتب ثلاثي الأبعاد</title>
-<meta name="description" content="سوشيال مايند: شركة تسويق افتراضية، مكتب ثلاثي الأبعاد تتحرك فيه بالماوس وتشوف الفريق والشيفتات." />
-<link rel="stylesheet" href="./style.css?v=34" />
+<title>سوشيال مايند · مساحة ثلاثية الأبعاد</title>
+<meta name="description" content="سوشيال مايند: مساحة ثلاثية الأبعاد فاضية — أرض وإضاءة وكاميرا تتحرك بالماوس والأسهم، جاهزة للبناء من الأول." />
+<link rel="stylesheet" href="./style.css?v=35" />
 <script type="importmap">
 {
   "imports": {
@@ -21,63 +21,21 @@
     <div class="brand">
       <span class="brand-ar">سوشيال مايند</span>
       <span class="brand-en">Social Mind</span>
-      <span class="tagline">شركة تسويق · مكتب ثلاثي الأبعاد</span>
+      <span class="tagline">مساحة ثلاثية الأبعاد فاضية</span>
     </div>
     <div class="clock-inline" aria-live="polite">
       <span class="clock-time" id="clock-time">--:--</span>
       <span class="clock-date" id="clock-date"> </span>
-      <span class="clock-sep" aria-hidden="true">·</span>
-      <span class="clock-shift" id="clock-shift"> </span>
-      <span class="clock-left" id="clock-left"> </span>
     </div>
-    <p class="hint">اسحب بالماوس تدور حوالين المكتب · اضغط على أي مكان تروحله · عجلة الماوس تقرّب</p>
+    <p class="hint">اسحب بالماوس تدور · عجلة الماوس تقرّب · الأسهم تحرّك الكاميرا · اضغط على الأرض تروح هناك</p>
   </header>
 
   <canvas id="scene"></canvas>
 
-  <nav class="nav" aria-label="تنقل سريع"></nav>
-
-  <aside class="side">
-    <section class="admin" id="admin" aria-label="أدمن الموقع">
-      <div class="admin-head">
-        <span class="admin-badge" id="admin-badge">أدمن الموقع</span>
-        <h2 class="admin-name" id="admin-name">المساعد</h2>
-      </div>
-      <p class="admin-role" id="admin-role">مدير المكتب · بيدير الفريق كله</p>
-      <p class="admin-line" id="admin-line">بيوزّع الشغل وبيتبعه وبيعتمد التسليم النهائي. مستر ياسر بيدير المكتب والموارد البشرية تحت إدارته.</p>
-    </section>
-
-    <section class="request" id="request">
-      <h2 class="request-title">اطلب شغل من الفريق</h2>
-      <form class="request-form" id="request-form" autocomplete="off">
-        <select class="request-who" id="request-who" aria-label="مين اللي هيشتغل على الطلب"></select>
-        <textarea class="request-text" id="request-text" rows="3" maxlength="700" placeholder="اكتب الطلب… مثلًا: بوست لصفحة العميل يوم الخميس"></textarea>
-        <button type="submit" class="request-send" id="request-send">ابعت الطلب</button>
-      </form>
-      <p class="request-state" id="request-state" aria-live="polite"></p>
-      <ul class="request-list" id="request-list"></ul>
-      <p class="request-note">الطلب بيوصل للمساعد على طول. لو الشبكة قطعت، الكلام بيفضل في الصندوق وتقدر تبعته تاني.</p>
-    </section>
-
-    <section class="card" id="card" hidden>
-      <button type="button" class="card-close" id="card-close" aria-label="قفل الكارت">×</button>
-      <p class="card-state" id="card-state"> </p>
-      <h2 class="card-name" id="card-name"> </h2>
-      <p class="card-role" id="card-role"> </p>
-      <p class="card-flow" id="card-flow" hidden></p>
-      <p class="card-shift" id="card-shift"> </p>
-      <p class="card-stage" id="card-stage"></p>
-      <p class="card-tasks-label">شغله دلوقتي</p>
-      <ul class="card-tasks" id="card-tasks"></ul>
-    </section>
-
-    <p class="note">الشركة افتراضية، والفريق كله شخصيات في الصفحة. المساعد هو أدمن الموقع واللي بيدير الفريق كله، والشغل الحقيقي بيتنفّذ عن طريقه.</p>
-  </aside>
-
   <div class="loader" id="loader">
-    <p>بيتحمّل المكتب…</p>
+    <p>بيتحمّل المشهد…</p>
   </div>
 </div>
-<script type="module" src="./main.js?v=34"></script>
+<script type="module" src="./main.js?v=35"></script>
 </body>
 </html>
