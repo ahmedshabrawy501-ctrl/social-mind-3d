@@ -30,9 +30,9 @@ renderer.toneMappingExposure = 1.32;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#080a0d');
-scene.fog = new THREE.Fog('#18242f', 90, 300);
+scene.fog = new THREE.Fog('#18242f', 2700, 4950);
 
-const camera = new THREE.PerspectiveCamera(stage0.w / stage0.h < 0.85 ? 58 : 44, stage0.w / stage0.h, 0.1, 900);
+const camera = new THREE.PerspectiveCamera(stage0.w / stage0.h < 0.85 ? 58 : 44, stage0.w / stage0.h, 1, 14000);
 camera.position.set(24, 14, 32);
 
 const controls = new OrbitControls(camera, canvas);
@@ -40,7 +40,7 @@ controls.target.set(0, 4, 0);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.minDistance = 3;
-controls.maxDistance = 260;
+controls.maxDistance = 4000;
 controls.maxPolarAngle = Math.PI * 0.49;
 controls.minPolarAngle = 0.12;
 controls.panSpeed = 0.7;
@@ -67,8 +67,8 @@ const sky = (() => {
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     const mesh = new THREE.Mesh(
-        new THREE.SphereGeometry(600, 32, 24),
-        new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false }),
+        new THREE.SphereGeometry(6000, 32, 24),
+        new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false }),
     );
     scene.add(mesh);
     return mesh;
@@ -83,12 +83,12 @@ const sun = new THREE.DirectionalLight('#ffdcb2', 2.0);
 sun.position.set(26, 44, 30);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -60;
-sun.shadow.camera.right = 60;
-sun.shadow.camera.top = 60;
-sun.shadow.camera.bottom = -60;
+sun.shadow.camera.left = -320;
+sun.shadow.camera.right = 320;
+sun.shadow.camera.top = 320;
+sun.shadow.camera.bottom = -320;
 sun.shadow.camera.near = 1;
-sun.shadow.camera.far = 180;
+sun.shadow.camera.far = 900;
 sun.shadow.bias = -0.0005;
 sun.shadow.normalBias = 0.025;
 sun.shadow.radius = 2.2;
@@ -97,6 +97,13 @@ scene.add(sun);
 const fill = new THREE.DirectionalLight('#8fb4d6', 0.4);
 fill.position.set(-22, 18, -14);
 scene.add(fill);
+
+/* الشمس بتمشي مع نقطة الكاميرا، فالشادو بيغطي المنطقة اللي بتشتغل فيها
+   مش المكان كله (اللي مساحته 1920 × 1920). */
+const SUN_OFFSET = new THREE.Vector3(26, 44, 30);
+const sunTarget = new THREE.Object3D();
+scene.add(sunTarget);
+sun.target = sunTarget;
 
 /* ---------------------------- helpers ---------------------------- */
 
@@ -129,7 +136,7 @@ function sphere(r, color, opts = {}) {
 const world = new THREE.Group();
 scene.add(world);
 
-const GROUND = { size: 400, reach: 150 };
+const GROUND = { size: 1920, reach: 720, tile: 6.667 };
 
 function groundTexture() {
     const c = document.createElement('canvas');
@@ -144,7 +151,8 @@ function groundTexture() {
     }
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(60, 60);
+    const tiles = Math.round(GROUND.size / GROUND.tile);
+    tex.repeat.set(tiles, tiles);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
     return tex;
@@ -171,6 +179,42 @@ function flyTo(pos, target) {
     tween.toTarget.copy(target);
 }
 
+/* ---------------------- كادر البداية ---------------------- */
+/* بنحسب مسافة الكاميرا اللي تدخّل الأرض كلها في الشاشة، بدل رقم ثابت
+   يبان صغير أو بعيد على شاشات مختلفة. */
+const probeCam = new THREE.PerspectiveCamera(45, 1, 0.1, 20000);
+const probePoint = new THREE.Vector3();
+
+/* half = نص عرض المنطقة اللي عايزين ندخّلها في الكادر (مش لازم الأرض كلها)،
+   والباقي بيكمّل بره الكادر ويذوب في الضباب زي أرض مفتوحة. */
+function frameGround(half = 380, margin = 0.95) {
+    const target = new THREE.Vector3(0, 0, 0);
+    const dir = new THREE.Vector3(0.62, 0.52, 0.72).normalize();
+    const corners = [];
+    [-1, 1].forEach((sx) => [-1, 1].forEach((sz) => [0, 40].forEach((y) => {
+        corners.push([sx * half, y, sz * half]);
+    })));
+    probeCam.fov = camera.fov;
+    probeCam.aspect = camera.aspect;
+    probeCam.updateProjectionMatrix();
+    let lo = 20;
+    let hi = 14000;
+    for (let i = 0; i < 30; i += 1) {
+        const mid = (lo + hi) / 2;
+        probeCam.position.copy(target).addScaledVector(dir, mid);
+        probeCam.lookAt(target);
+        probeCam.updateMatrixWorld(true);
+        let fits = true;
+        for (const c of corners) {
+            probePoint.set(c[0], c[1], c[2]).project(probeCam);
+            if (Math.abs(probePoint.x) > margin || Math.abs(probePoint.y) > margin) { fits = false; break; }
+        }
+        if (fits) hi = mid;
+        else lo = mid;
+    }
+    return { pos: target.clone().addScaledVector(dir, hi), target };
+}
+
 /* ---------------------- تحريك الكاميرا بالأسهم ---------------------- */
 /* الأسهم بتحرك الكاميرا بنفس إحساس السحب بالماوس: كل ما تفضل دايس، الحركة تفضل ماشية. */
 const PAN_KEYS = new Set();
@@ -184,7 +228,7 @@ function inTextEntry(el) {
 
 function panSpeed(dt) {
     const dist = camera.position.distanceTo(controls.target);
-    return THREE.MathUtils.clamp(dist * 0.18, 2.2, 26) * dt;
+    return THREE.MathUtils.clamp(dist * 0.18, 2.2, 125) * dt;
 }
 
 /* سرعة التحريك في المستوى (يمين/شمال، فوق/تحت) بوحدات في الثانية.
@@ -331,6 +375,26 @@ function animate() {
     }
     if (panVel.x || panVel.y) applyPan(panVel.x * dt, panVel.y * dt);
 
+    /* الضباب مربوط بمسافة الكاميرا: الأرض البعيدة دايمًا بتذوب في السما */
+    const viewDist = camera.position.distanceTo(controls.target);
+    scene.fog.near = Math.max(300, viewDist * 0.5);
+    scene.fog.far = Math.max(1400, viewDist * 1.05);
+
+    /* الشمس بتتبع النقطة اللي الكاميرا بتبص عليها، وتغطية الشادو بتكبر
+       مع بعد الكاميرا عشان الحد بتاعها يفضل بره الكادر. */
+    sunTarget.position.set(controls.target.x, 0, controls.target.z);
+    sun.position.copy(sunTarget.position).add(SUN_OFFSET);
+    const coverage = THREE.MathUtils.clamp(viewDist * 0.9, 220, 1100);
+    const shadowCam = sun.shadow.camera;
+    if (Math.abs(shadowCam.right - coverage) > 1) {
+        shadowCam.left = -coverage;
+        shadowCam.right = coverage;
+        shadowCam.top = coverage;
+        shadowCam.bottom = -coverage;
+        shadowCam.far = coverage * 2 + 400;
+        shadowCam.updateProjectionMatrix();
+    }
+
     controls.update();
     renderer.render(scene, camera);
     requestAnimationFrame(animate);
@@ -345,6 +409,12 @@ function fitStage() {
 
 window.addEventListener('resize', fitStage);
 if (window.ResizeObserver) new ResizeObserver(fitStage).observe(canvas);
+
+/* كادر البداية: الأرض كلها في الشاشة */
+const openingView = frameGround();
+camera.position.copy(openingView.pos);
+controls.target.copy(openingView.target);
+controls.update();
 
 renderer.render(scene, camera);
 requestAnimationFrame(animate);
