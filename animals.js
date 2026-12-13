@@ -14,12 +14,13 @@ const MODEL_DIR = './models/';
 
 /* ارتفاع كل نوع بالوحدات (القفص 180) — بيتحسب منه مقاس الموديل */
 const SIZE = {
-    ELEPHANT: 26, ZEBRA: 20, RHINO: 22, HIPPO: 20, DEER: 16, HORSE: 20,
-    GOAT: 13, RAM: 13, BOAR: 13, ELAND: 21, OSTRICH: 22, KOALA: 10,
-    LION: 15, TIGER: 15, SUMATRAN_TIGER: 14, FOX: 9, DINGO: 11,
-    TASMANIAN_DEVIL: 8, SCORPION: 7, BARN_OWL: 8, EAGLE: 8, OWL: 8,
-    FRIGATEBIRD: 9, RAT: 5,
-    SHARK: 12, WHALE: 22, SEAL: 8, PENGUIN: 9, JELLYFISH: 8, FUGU: 7,
+    GIRAFFE: 26, ZEBRA: 18, RHINO: 20, HIPPO: 18, GAZELLE: 14, IMPALA: 14,
+    WILDEBEEST: 18, WARTHOG: 12, MOOSE: 22, TAPIR: 15, HORSE: 20, DEER: 16,
+    COW: 17, SHEEP: 12, PIG: 11, CAPYBARA: 9, SQUIRREL: 6, OSTRICH: 20,
+    LION: 14, CHEETAH: 12, LEOPARD: 12, JAGUAR: 12, HYENA: 12, LYNX: 9,
+    FOX: 8, WOLF: 12, BEAR: 17, ANACONDA: 7, LIZARD: 5, KESTREL: 6,
+    HAMMERHEAD: 9, DUGONG: 12, LIONFISH: 6, PARROTFISH: 7, CLOWNFISH: 4,
+    BUTTERFLYFISH: 4,
 };
 
 const ACTIVE_RADIUS = 340;   /* جوه الدايرة دي الحيوان بيتحرك ويتنفّس */
@@ -44,7 +45,7 @@ export function createFarm() {
                 (gltf) => {
                     const box = new THREE.Box3().setFromObject(gltf.scene);
                     const size = box.getSize(new THREE.Vector3());
-                    const ref = Math.max(size.y, 0.0001);
+                    const ref = Math.max(size.y, size.x, size.z, 0.0001);
                     gltf.scene.traverse((o) => {
                         if (o.isMesh || o.isSkinnedMesh) {
                             o.castShadow = true;

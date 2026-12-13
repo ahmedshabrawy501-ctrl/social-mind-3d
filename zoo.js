@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createFarm } from './animals.js?v=43';
+import { createFarm } from './animals.js?v=44';
 
 /* ==========================================================================
  * حديقة الحياة البرية — التخطيط والمدخل والأقفاص وشباك التذاكر
@@ -23,14 +23,15 @@ const L = {
     park: { x: 900, zBack: -900 },
     plaza: { z: 828, r: 56 },
     pen: 180,
-    pitch: 290,
+    pitch: 280,
     cols: [-725, -435, -145, 145, 435, 725],
     rows: [
-        { z: 640, zone: 'herbivore' },
-        { z: 340, zone: 'herbivore' },
-        { z: 40, zone: 'predator' },
-        { z: -260, zone: 'predator' },
-        { z: -560, zone: 'marine' },
+        { z: 660, zone: 'herbivore' },
+        { z: 380, zone: 'herbivore' },
+        { z: 100, zone: 'herbivore' },
+        { z: -180, zone: 'predator' },
+        { z: -460, zone: 'predator' },
+        { z: -740, zone: 'marine' },
     ],
     arteries: [-857, -580, -290, 0, 290, 580, 857],
     lawn: { w: 1800, d: 1780, cz: -10 },
@@ -43,43 +44,50 @@ const ZONES = {
     marine: { ar: 'الحيوانات البحرية', en: 'MARINE', floor: '#6f7d84', fence: '#5d6a72' },
 };
 
-/* 30 نوع عندهم موديلات حقيقية (CC0 من gobkit.com): عادي ثم مفترس ثم بحري */
+/* 36 نوع مختلف، كل قفص نوع واحد: عادي ثم مفترس ثم بحري.
+   المصادر: animundo.app و vinish.dev (الاتنين CC BY 4.0) — مفيش أي نوع مكرر. */
 const ZONE_SPECIES = {
     herbivore: [
-        { ar: 'الفيل', en: 'ELEPHANT', file: 'Elephant' },
-        { ar: 'الحمار الوحشي', en: 'ZEBRA', file: 'Zebra' },
-        { ar: 'وحيد القرن', en: 'RHINO', file: 'Rhino' },
-        { ar: 'فرس النهر', en: 'HIPPO', file: 'Hippo' },
-        { ar: 'الأيل', en: 'DEER', file: 'Doe' },
-        { ar: 'الحصان', en: 'HORSE', file: 'PalominoHorse' },
-        { ar: 'الماعز', en: 'GOAT', file: 'Goat' },
-        { ar: 'الكبش', en: 'RAM', file: 'MerinoRam' },
-        { ar: 'الخنزير البري', en: 'BOAR', file: 'WildBoar' },
-        { ar: 'الإيلاند', en: 'ELAND', file: 'Eland' },
-        { ar: 'النعامة', en: 'OSTRICH', file: 'Ostrich' },
-        { ar: 'الكوالا', en: 'KOALA', file: 'Koala' },
+        { ar: 'الزرافة', en: 'GIRAFFE', file: 'giraffe' },
+        { ar: 'الحمار الوحشي', en: 'ZEBRA', file: 'zebra' },
+        { ar: 'وحيد القرن', en: 'RHINO', file: 'rhino' },
+        { ar: 'فرس النهر', en: 'HIPPO', file: 'hippo' },
+        { ar: 'الغزال', en: 'GAZELLE', file: 'gazelle' },
+        { ar: 'الإمبالا', en: 'IMPALA', file: 'impala' },
+        { ar: 'النو الأزرق', en: 'WILDEBEEST', file: 'wildebeest' },
+        { ar: 'الخنزير البري', en: 'WARTHOG', file: 'warthog' },
+        { ar: 'الموظ', en: 'MOOSE', file: 'moose' },
+        { ar: 'التابير', en: 'TAPIR', file: 'tapir' },
+        { ar: 'الحصان', en: 'HORSE', file: 'horse' },
+        { ar: 'الأيل', en: 'DEER', file: 'deer' },
+        { ar: 'البقرة', en: 'COW', file: 'cow' },
+        { ar: 'الخروف', en: 'SHEEP', file: 'sheep' },
+        { ar: 'الخنزير', en: 'PIG', file: 'pig' },
+        { ar: 'الكابيبارا', en: 'CAPYBARA', file: 'capybara' },
+        { ar: 'السنجاب', en: 'SQUIRREL', file: 'squirrel' },
+        { ar: 'النعامة', en: 'OSTRICH', file: 'ostrich' },
     ],
     predator: [
-        { ar: 'الأسد', en: 'LION', file: 'Lion' },
-        { ar: 'النمر', en: 'TIGER', file: 'Tiger' },
-        { ar: 'النمر السومطري', en: 'SUMATRAN_TIGER', file: 'SumatranTiger' },
-        { ar: 'الثعلب', en: 'FOX', file: 'Fox' },
-        { ar: 'الدينجو', en: 'DINGO', file: 'Dingo' },
-        { ar: 'شيطان تسمانيا', en: 'TASMANIAN_DEVIL', file: 'TasmanianDevil' },
-        { ar: 'العقرب', en: 'SCORPION', file: 'Scorpion' },
-        { ar: 'بومة الحظيرة', en: 'BARN_OWL', file: 'BarnOwl' },
-        { ar: 'النسر', en: 'EAGLE', file: 'Eagle' },
-        { ar: 'البوم', en: 'OWL', file: 'Owl' },
-        { ar: 'طائر الفرقاط', en: 'FRIGATEBIRD', file: 'Frigatebird' },
-        { ar: 'الجرذ', en: 'RAT', file: 'Rat' },
+        { ar: 'الأسد', en: 'LION', file: 'lion' },
+        { ar: 'الفهد الصياد', en: 'CHEETAH', file: 'cheetah' },
+        { ar: 'النمر المرقط', en: 'LEOPARD', file: 'leopard' },
+        { ar: 'اليغور', en: 'JAGUAR', file: 'jaguar' },
+        { ar: 'الضبع', en: 'HYENA', file: 'hyena' },
+        { ar: 'الوشق', en: 'LYNX', file: 'lynx' },
+        { ar: 'الثعلب', en: 'FOX', file: 'fox' },
+        { ar: 'الذئب', en: 'WOLF', file: 'wolf' },
+        { ar: 'الدب', en: 'BEAR', file: 'bear' },
+        { ar: 'الأناكوندا', en: 'ANACONDA', file: 'anaconda' },
+        { ar: 'الورل', en: 'LIZARD', file: 'lizard' },
+        { ar: 'العوسق', en: 'KESTREL', file: 'kestrel' },
     ],
     marine: [
-        { ar: 'القرش', en: 'SHARK', file: 'Shark' },
-        { ar: 'الحوت', en: 'WHALE', file: 'Whale' },
-        { ar: 'الفقمة', en: 'SEAL', file: 'Seal' },
-        { ar: 'البطريق', en: 'PENGUIN', file: 'Penguin' },
-        { ar: 'قنديل البحر', en: 'JELLYFISH', file: 'Jellyfish' },
-        { ar: 'السمكة المنتفخة', en: 'FUGU', file: 'Fugu' },
+        { ar: 'القرش المطرقة', en: 'HAMMERHEAD', file: 'hammerhead' },
+        { ar: 'الأطوم', en: 'DUGONG', file: 'dugong' },
+        { ar: 'سمكة الأسد', en: 'LIONFISH', file: 'lionfish' },
+        { ar: 'السمكة الببغاء', en: 'PARROTFISH', file: 'parrotfish' },
+        { ar: 'السمكة المهرجة', en: 'CLOWNFISH', file: 'clownfish' },
+        { ar: 'سمكة الفراشة', en: 'BUTTERFLYFISH', file: 'butterflyfish' },
     ],
 };
 
@@ -346,15 +354,15 @@ export function buildZoo(scene, world) {
     paths.add(ribbon([[0, L.plaza.z - 34], [0, 736]], L.walk, PATH));
 
     /* ممر عرضي فوق بيوزع على كل الشريانات */
-    paths.add(ribbon([[-880, 730], [0, 730], [880, 730]], L.walk, PATH));
+    paths.add(ribbon([[-880, 750], [0, 750], [880, 750]], L.walk, PATH));
 
     /* الشريانات الشمالية-الجنوبية */
     L.arteries.forEach((x) => {
-        paths.add(ribbon([[x, 734], [x, -200], [x, -652]], L.walk, PATH));
+        paths.add(ribbon([[x, 754], [x, -300], [x, -834]], L.walk, PATH));
     });
 
     /* ممرات عرضية بين الصفوف */
-    [490, 190, -110, -410, -652].forEach((z) => {
+    [520, 240, -40, -320, -600, -834].forEach((z) => {
         paths.add(ribbon([[-880, z], [0, z], [880, z]], L.walk, PATH));
     });
 
@@ -639,9 +647,9 @@ export function buildZoo(scene, world) {
             group.add(banner);
         });
     };
-    zoneArch(730, 'herbivore');
-    zoneArch(190, 'predator');
-    zoneArch(-410, 'marine');
+    zoneArch(750, 'herbivore');
+    zoneArch(-40, 'predator');
+    zoneArch(-600, 'marine');
 
     /* ---------------------------- شجر وأعمدة نور ---------------------------- */
 
@@ -693,7 +701,7 @@ export function buildZoo(scene, world) {
         lamp(26, z);
     });
     L.arteries.forEach((x) => {
-        [600, 430, 250, 100, -80, -250, -420, -600].forEach((z) => {
+        [640, 480, 300, 140, -60, -220, -400, -560, -700].forEach((z) => {
             lamp(x + 14, z);
             lamp(x - 14, z + 100);
         });

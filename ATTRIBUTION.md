@@ -1,13 +1,13 @@
 # مصادر الأصول (Assets)
 
-## موديلات الحيوانات
-كل موديلات الحيوانات في `models/` من **gobkit.com/freebies** — رخصة **CC0 1.0**
-(ملك عام، بدون شرط نسب). الموديلات مجهزة بهيكل عظمي وحركات: `idle`, `walk`, `attack`, `dead`.
+## موديلات الحيوانات — كلها مرخصة CC BY 4.0
+- **animundo.app** — https://animundo.app/animals/ — 29 نوع، كل موديل مجهز وله حركات:
+  idle / walk / run / eat / sleep.
+- **vinish.dev** — https://vinish.dev/free-3d-models/animals — 7 أنواع (دب، بقرة، أيل،
+  حصان، خنزير، خروف، ذئب). حركات: Idle / Walk / Run.
 
-الأنواع المستخدمة (30): Elephant, Zebra, Rhino, Hippo, Doe, PalominoHorse, Goat,
-MerinoRam, WildBoar, Eland, Ostrich, Koala, Lion, Tiger, SumatranTiger, Fox, Dingo,
-TasmanianDevil, Scorpion, BarnOwl, Eagle, Owl, Frigatebird, Rat, Shark, Whale, Seal,
-Penguin, Jellyfish, Fugu.
+النسب مطلوب مع CC BY 4.0، والنص ده لازم يفضل في الريبو:
+> Animal models by animundo.app (CC BY 4.0) and vinish.dev (CC BY 4.0).
 
 ## مكتبات
 - three.js r169 — MIT — https://threejs.org
