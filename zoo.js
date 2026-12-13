@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createFarm } from './animals.js';
 
 /* ==========================================================================
  * حديقة الحياة البرية — التخطيط والمدخل والأقفاص وشباك التذاكر
@@ -239,6 +240,8 @@ export function buildZoo(scene, world) {
     const group = new THREE.Group();
     group.name = 'zoo';
     world.add(group);
+
+    const farm = createFarm();
 
     const box = new Batch(new THREE.BoxGeometry(1, 1, 1));
     const cyl = new Batch(new THREE.CylinderGeometry(0.5, 0.5, 1, 14));
@@ -564,6 +567,7 @@ export function buildZoo(scene, world) {
         }
 
         penSign(cx, cz, side, species.ar, species.en);
+        farm.family(cx, cz, zone, species.en);
         return index;
     }
 
@@ -574,6 +578,8 @@ export function buildZoo(scene, world) {
             penIndex += 1;
         });
     });
+
+    farm.finish(group);
 
     /* ---------------------------- أقواس المناطق ---------------------------- */
 
