@@ -126,3 +126,149 @@ html, body {
     .clock-date { font-size: 11px; }
     .hint { display: none; }
 }
+
+/* ------------------------------- شباك التذاكر ------------------------------- */
+
+.hud {
+    position: absolute;
+    inset-inline-start: 20px;
+    bottom: 20px;
+    width: 262px;
+    border-radius: 14px;
+    background: rgba(13, 18, 23, 0.93);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    color: var(--ink);
+    font-size: 13px;
+    z-index: 6;
+    overflow: hidden;
+}
+
+.hud-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 14px;
+    border: 0;
+    background: transparent;
+    color: #f3ede1;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: start;
+}
+.hud-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7fd4a0;
+    box-shadow: 0 0 10px #7fd4a0;
+    flex: none;
+}
+.hud-caret { margin-inline-start: auto; color: var(--ink-faint); transition: transform 220ms ease; }
+.hud.is-closed .hud-caret { transform: rotate(-90deg); }
+.hud.is-closed .hud-body { display: none; }
+
+.hud-body { padding: 0 14px 14px; }
+
+.hud-price {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+.hud-price b { color: #fff; font-size: 15px; }
+
+.hud-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat {
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.stat.wide { grid-column: 1 / -1; }
+.stat b {
+    display: block;
+    font-size: 20px;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+}
+.stat span { font-size: 10.5px; color: var(--ink-faint); }
+
+.hud-inside {
+    margin: 10px 0 0;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+}
+.hud-inside b { color: #ffd79a; font-variant-numeric: tabular-nums; }
+
+.hud-actions { display: flex; gap: 8px; margin-top: 11px; }
+.hud-actions button {
+    flex: 1;
+    padding: 8px 6px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.07);
+    color: #f3ede1;
+    font: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: background 160ms ease;
+}
+.hud-actions button:hover { background: rgba(255, 255, 255, 0.14); }
+#btn-ticket { background: rgba(216, 180, 94, 0.18); border-color: rgba(216, 180, 94, 0.45); color: #ffe6b6; }
+#btn-ticket:hover { background: rgba(216, 180, 94, 0.28); }
+
+.hud-link {
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-faint);
+    font: inherit;
+    font-size: 11px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.hud-days {
+    margin-top: 8px;
+    max-height: 130px;
+    overflow-y: auto;
+    font-size: 11px;
+    color: var(--ink-soft);
+}
+.hud-days div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-variant-numeric: tabular-nums;
+}
+
+.hud-fab {
+    position: absolute;
+    inset-inline-end: 20px;
+    bottom: 20px;
+    padding: 9px 15px;
+    border-radius: 11px;
+    border: 1px solid var(--line-strong);
+    background: rgba(13, 18, 23, 0.9);
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    z-index: 6;
+}
+.hud-fab:hover { color: #fff; }
+
+@media (max-width: 900px) {
+    .hud { width: 208px; inset-inline-start: 12px; bottom: 12px; font-size: 12px; }
+    .stat b { font-size: 17px; }
+    .hud-fab { inset-inline-end: 12px; bottom: 12px; font-size: 11px; padding: 8px 12px; }
+}

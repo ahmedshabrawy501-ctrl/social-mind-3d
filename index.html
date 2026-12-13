@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>سوشيال مايند · مساحة ثلاثية الأبعاد</title>
-<meta name="description" content="سوشيال مايند: مساحة ثلاثية الأبعاد فاضية — أرض وإضاءة وكاميرا تتحرك بالماوس والأسهم، جاهزة للبناء من الأول." />
-<link rel="stylesheet" href="./style.css?v=38" />
+<title>حديقة الحياة البرية · مساحة ثلاثية الأبعاد</title>
+<meta name="description" content="حديقة حيوانات ثلاثية الأبعاد على الويب: مدخل واحد، أربع مسارات، أقفاص في جريد بترتيب الحيوانات العادية ثم المفترسة ثم البحرية، وشباك تذاكر بيحسب الداخل والخارج والتحصيل." />
+<link rel="stylesheet" href="./style.css?v=39" />
 <script type="importmap">
 {
   "imports": {
@@ -23,10 +23,35 @@
 
   <canvas id="scene"></canvas>
 
+  <div class="hud" id="hud">
+    <button class="hud-head" id="hud-toggle" type="button" aria-expanded="true">
+      <span class="hud-dot"></span>
+      <span>شباك التذاكر</span>
+      <span class="hud-caret">▾</span>
+    </button>
+    <div class="hud-body" id="hud-body">
+      <div class="hud-price">تذكرة الدخول <b id="t-price">25</b> <span id="t-cur">ج.م</span></div>
+      <div class="hud-stats">
+        <div class="stat"><b id="t-in">0</b><span>داخل النهارده</span></div>
+        <div class="stat"><b id="t-out">0</b><span>خرجوا</span></div>
+        <div class="stat wide"><b id="t-rev">0</b><span>إجمالي التحصيل</span></div>
+      </div>
+      <div class="hud-inside">داخل الحديقة دلوقتي <b id="t-inside">0</b></div>
+      <div class="hud-actions">
+        <button id="btn-ticket" type="button">تذكرة داخلة</button>
+        <button id="btn-exit" type="button">خروج</button>
+      </div>
+      <button class="hud-link" id="btn-days" type="button">سجل الأيام</button>
+      <div class="hud-days" id="t-days" hidden></div>
+    </div>
+  </div>
+
+  <button class="hud-fab" id="btn-overview" type="button">نظرة عامة</button>
+
   <div class="loader" id="loader">
     <p>بيتحمّل المشهد…</p>
   </div>
 </div>
-<script type="module" src="./main.js?v=38"></script>
+<script type="module" src="./main.js?v=39"></script>
 </body>
 </html>

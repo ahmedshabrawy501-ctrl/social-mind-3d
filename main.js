@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
+import { buildZoo, CONFIG as ZOO } from './zoo.js';
+import { createLedger } from './tickets.js';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)
@@ -30,7 +32,7 @@ renderer.toneMappingExposure = 1.32;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#080a0d');
-scene.fog = new THREE.Fog('#18242f', 2700, 4950);
+scene.fog = new THREE.Fog('#18242f', 620, 2100);
 
 const camera = new THREE.PerspectiveCamera(stage0.w / stage0.h < 0.85 ? 58 : 44, stage0.w / stage0.h, 1, 14000);
 camera.position.set(24, 14, 32);
@@ -76,10 +78,10 @@ const sky = (() => {
 
 /* ---------------------------- lights ---------------------------- */
 
-scene.add(new THREE.HemisphereLight('#93a6ba', '#0a0b0e', 0.95));
-scene.add(new THREE.AmbientLight('#ffffff', 0.12));
+scene.add(new THREE.HemisphereLight('#a8bed6', '#1b2418', 1.35));
+scene.add(new THREE.AmbientLight('#ffffff', 0.26));
 
-const sun = new THREE.DirectionalLight('#ffdcb2', 2.0);
+const sun = new THREE.DirectionalLight('#ffe2bd', 2.5);
 sun.position.set(26, 44, 30);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
@@ -94,7 +96,7 @@ sun.shadow.normalBias = 0.025;
 sun.shadow.radius = 2.2;
 scene.add(sun);
 
-const fill = new THREE.DirectionalLight('#8fb4d6', 0.4);
+const fill = new THREE.DirectionalLight('#8fb4d6', 0.55);
 fill.position.set(-22, 18, -14);
 scene.add(fill);
 
@@ -165,6 +167,11 @@ const ground = new THREE.Mesh(
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 world.add(ground);
+
+/* ---------------------------- الحديقة ---------------------------- */
+
+/* المدخل والمسارات والأقفاص وشباك التذاكر كلهم في zoo.js */
+const zoo = buildZoo(scene, world);
 
 /* ---------------------------- الكاميرا ---------------------------- */
 
@@ -377,8 +384,8 @@ function animate() {
 
     /* الضباب مربوط بمسافة الكاميرا: الأرض البعيدة دايمًا بتذوب في السما */
     const viewDist = camera.position.distanceTo(controls.target);
-    scene.fog.near = Math.max(300, viewDist * 0.5);
-    scene.fog.far = Math.max(1400, viewDist * 1.05);
+    scene.fog.near = Math.max(380, viewDist * 0.72);
+    scene.fog.far = Math.max(1500, viewDist * 2.1);
 
     /* الشمس بتتبع النقطة اللي الكاميرا بتبص عليها، وتغطية الشادو بتكبر
        مع بعد الكاميرا عشان الحد بتاعها يفضل بره الكادر. */
@@ -395,6 +402,8 @@ function animate() {
         shadowCam.updateProjectionMatrix();
     }
 
+    zoo.update(dt);
+
     controls.update();
     renderer.render(scene, camera);
     requestAnimationFrame(animate);
@@ -410,10 +419,22 @@ function fitStage() {
 window.addEventListener('resize', fitStage);
 if (window.ResizeObserver) new ResizeObserver(fitStage).observe(canvas);
 
-/* كادر البداية: الأرض كلها في الشاشة */
-const openingView = frameGround();
-camera.position.copy(openingView.pos);
-controls.target.copy(openingView.target);
+/* كادر البداية: من بره المدخل، داخل على الحديقة */
+camera.position.copy(zoo.opening.pos);
+controls.target.copy(zoo.opening.target);
+
+/* ?cam=x,y,z&look=x,y,z — بتسهّل تجربة كادر معين بسرعة */
+const qs = new URLSearchParams(location.search);
+const vec = (key) => {
+    const raw = qs.get(key);
+    if (!raw) return null;
+    const parts = raw.split(',').map(Number);
+    return parts.length === 3 && parts.every((n) => Number.isFinite(n)) ? new THREE.Vector3(...parts) : null;
+};
+const camOverride = vec('cam');
+const lookOverride = vec('look');
+if (camOverride) camera.position.copy(camOverride);
+if (lookOverride) controls.target.copy(lookOverride);
 controls.update();
 
 renderer.render(scene, camera);
@@ -426,3 +447,65 @@ if (loader) {
         setTimeout(() => loader.remove(), 600);
     });
 }
+
+/* ---------------------------- شباك التذاكر (الواجهة) ---------------------------- */
+
+/* السعر والعملة في tickets.js (TICKETS) — واللوحة هنا بتقرأ منهم */
+const ledger = createLedger();
+const $ = (id) => document.getElementById(id);
+
+const hudEls = {
+    price: $('t-price'),
+    cur: $('t-cur'),
+    in: $('t-in'),
+    out: $('t-out'),
+    rev: $('t-rev'),
+    inside: $('t-inside'),
+    days: $('t-days'),
+    hud: $('hud'),
+    body: $('hud-body'),
+};
+
+const AR_DAY = { Sunday: 'الأحد', Monday: 'الاتنين', Tuesday: 'التلات', Wednesday: 'الأربع', Thursday: 'الخميس', Friday: 'الجمعة', Saturday: 'السبت' };
+
+function dayLabel(key) {
+    const d = new Date(`${key}T12:00:00`);
+    const wd = new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(d);
+    return `${AR_DAY[wd] ?? wd} ${key.slice(8)}/${key.slice(5, 7)}`;
+}
+
+ledger.subscribe((state) => {
+    if (hudEls.price) hudEls.price.textContent = String(state.price);
+    if (hudEls.cur) hudEls.cur.textContent = state.currency;
+    if (hudEls.in) hudEls.in.textContent = String(state.today.in);
+    if (hudEls.out) hudEls.out.textContent = String(state.today.out);
+    if (hudEls.rev) hudEls.rev.textContent = `${state.today.revenue} ${state.currency}`;
+    if (hudEls.inside) hudEls.inside.textContent = String(state.inside);
+    if (hudEls.days) {
+        hudEls.days.innerHTML = state.days
+            .slice(0, 30)
+            .map((d) => `<div><span>${dayLabel(d.key)}</span><span>${d.in} د · ${d.revenue} ${state.currency}</span></div>`)
+            .join('');
+    }
+    zoo.setTicketState(state);
+});
+
+$('btn-ticket')?.addEventListener('click', () => {
+    ledger.enter(1);
+    zoo.passGate('in');
+});
+$('btn-exit')?.addEventListener('click', () => {
+    ledger.leave(1);
+    zoo.passGate('out');
+});
+$('btn-days')?.addEventListener('click', () => {
+    if (!hudEls.days) return;
+    hudEls.days.hidden = !hudEls.days.hidden;
+});
+$('hud-toggle')?.addEventListener('click', () => {
+    const closed = hudEls.hud.classList.toggle('is-closed');
+    $('hud-toggle')?.setAttribute('aria-expanded', String(!closed));
+});
+$('btn-overview')?.addEventListener('click', () => {
+    flyTo(zoo.overview.pos.clone(), zoo.overview.target.clone());
+});
