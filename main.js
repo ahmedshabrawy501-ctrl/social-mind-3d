@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { buildZoo, CONFIG as ZOO } from './zoo.js?v=44';
-import { createLedger } from './tickets.js?v=44';
+import { buildZoo, CONFIG as ZOO } from './zoo.js?v=45';
+import { createLedger } from './tickets.js?v=45';
+import { createSky } from './sky.js?v=45';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)
@@ -50,36 +51,12 @@ controls.rotateSpeed = 0.5;
 controls.zoomSpeed = 0.85;
 controls.update();
 
-/* ---------------------------- السما ---------------------------- */
-
-/* سما متدرجة: غامقة فوق وبتفتح عند الأفق، والضباب بنفس لون الأفق
-   عشان الأرض تذوب في السما من غير خط قاطع. */
-const sky = (() => {
-    const c = document.createElement('canvas');
-    c.width = 2;
-    c.height = 256;
-    const ctx = c.getContext('2d');
-    const grad = ctx.createLinearGradient(0, 0, 0, 256);
-    grad.addColorStop(0, '#05070a');
-    grad.addColorStop(0.42, '#0b131b');
-    grad.addColorStop(0.52, '#18242f');
-    grad.addColorStop(1, '#18242f');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 2, 256);
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    const mesh = new THREE.Mesh(
-        new THREE.SphereGeometry(6000, 32, 24),
-        new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false }),
-    );
-    scene.add(mesh);
-    return mesh;
-})();
-
 /* ---------------------------- lights ---------------------------- */
 
-scene.add(new THREE.HemisphereLight('#a8bed6', '#1b2418', 1.35));
-scene.add(new THREE.AmbientLight('#ffffff', 0.26));
+const hemi = new THREE.HemisphereLight('#bcd2e6', '#3d4a35', 1.25);
+scene.add(hemi);
+const ambient = new THREE.AmbientLight('#ffffff', 0.3);
+scene.add(ambient);
 
 const sun = new THREE.DirectionalLight('#ffe2bd', 2.5);
 sun.position.set(26, 44, 30);
@@ -106,6 +83,11 @@ const SUN_OFFSET = new THREE.Vector3(26, 44, 30);
 const sunTarget = new THREE.Object3D();
 scene.add(sunTarget);
 sun.target = sunTarget;
+
+/* السما والإضاءة: ساعة واحدة بتحكم الاتنين */
+const sky = createSky({ scene, sun, fill, hemi, ambient, renderer });
+let timeOfDay = 0.62;   /* بعد الضهر شوية */
+sky.setTime(timeOfDay);
 
 /* ---------------------------- helpers ---------------------------- */
 
@@ -384,13 +366,13 @@ function animate() {
 
     /* الضباب مربوط بمسافة الكاميرا: الأرض البعيدة دايمًا بتذوب في السما */
     const viewDist = camera.position.distanceTo(controls.target);
-    scene.fog.near = Math.max(520, viewDist * 0.95);
-    scene.fog.far = Math.max(2400, viewDist * 2.7);
+    scene.fog.near = Math.max(900, viewDist * 1.9);
+    scene.fog.far = Math.max(4200, viewDist * 5.2);
 
     /* الشمس بتتبع النقطة اللي الكاميرا بتبص عليها، وتغطية الشادو بتكبر
        مع بعد الكاميرا عشان الحد بتاعها يفضل بره الكادر. */
     sunTarget.position.set(controls.target.x, 0, controls.target.z);
-    sun.position.copy(sunTarget.position).add(SUN_OFFSET);
+    sky.applySunPosition(sunTarget.position);
     const coverage = THREE.MathUtils.clamp(viewDist * 0.9, 220, 1100);
     const shadowCam = sun.shadow.camera;
     if (Math.abs(shadowCam.right - coverage) > 1) {
