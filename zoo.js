@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createFarm } from './animals.js?v=46';
+import { createFarm } from './animals.js?v=47';
 
 /* ==========================================================================
  * حديقة الحياة البرية — التخطيط والمدخل والأقفاص وشباك التذاكر
