@@ -33,10 +33,10 @@ scene.background = new THREE.Color('#080a0d');
 scene.fog = new THREE.Fog('#080a0d', 140, 320);
 
 const camera = new THREE.PerspectiveCamera(stage0.w / stage0.h < 0.85 ? 58 : 44, stage0.w / stage0.h, 0.1, 900);
-camera.position.set(18, 14, 24);
+camera.position.set(22, 13, 30);
 
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0, 0.6, 0);
+controls.target.set(0, 3.2, 0);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.minDistance = 3;
@@ -109,10 +109,11 @@ function groundTexture() {
     const c = document.createElement('canvas');
     c.width = c.height = 512;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#2b2b2a';
+    ctx.fillStyle = '#2b2b2c';
     ctx.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 3200; i += 1) {
-        ctx.fillStyle = `rgba(${30 + Math.random() * 70 | 0},${29 + Math.random() * 64 | 0},${27 + Math.random() * 58 | 0},0.3)`;
+        const v = 30 + Math.random() * 62 | 0;
+        ctx.fillStyle = `rgba(${v},${v},${v + 2},0.3)`;
         ctx.fillRect(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 6, 2 + Math.random() * 6);
     }
     const tex = new THREE.CanvasTexture(c);
