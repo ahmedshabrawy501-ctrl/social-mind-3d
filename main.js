@@ -290,8 +290,11 @@ function tickClock() {
     if (clockDate) clockDate.textContent = `${AR_WEEKDAY[get('weekday')] ?? get('weekday')} ${get('day')} ${AR_MONTH[get('month')] ?? get('month')}`;
 }
 
-tickClock();
-setInterval(tickClock, 1000);
+/* الساعة بتشتغل بس لو فيه عنصر ساعة في الصفحة */
+if (clockTime || clockDate) {
+    tickClock();
+    setInterval(tickClock, 1000);
+}
 
 /* ---------------------------- الحركة ---------------------------- */
 
