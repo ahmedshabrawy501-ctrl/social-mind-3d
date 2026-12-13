@@ -19,20 +19,22 @@ export const CONFIG = {
 };
 
 const L = {
-    gateZ: 560,
-    plaza: { z: 478, r: 62 },
-    pen: 150,
-    cols: [-368, -184, 0, 184, 368],
+    gateZ: 880,
+    park: { x: 900, zBack: -900 },
+    plaza: { z: 828, r: 56 },
+    pen: 180,
+    pitch: 290,
+    cols: [-725, -435, -145, 145, 435, 725],
     rows: [
-        { z: 280, zone: 'herbivore' },
-        { z: 96, zone: 'herbivore' },
-        { z: -88, zone: 'predator' },
-        { z: -272, zone: 'predator' },
-        { z: -456, zone: 'marine' },
+        { z: 640, zone: 'herbivore' },
+        { z: 340, zone: 'herbivore' },
+        { z: 40, zone: 'predator' },
+        { z: -260, zone: 'predator' },
+        { z: -560, zone: 'marine' },
     ],
-    arteries: [-276, -92, 92, 276],
-    lawn: { w: 1000, d: 1240, cz: 20 },
-    walk: 26,
+    arteries: [-857, -580, -290, 0, 290, 580, 857],
+    lawn: { w: 1800, d: 1780, cz: -10 },
+    walk: 30,
 };
 
 const ZONES = {
@@ -41,14 +43,23 @@ const ZONES = {
     marine: { ar: 'الحيوانات البحرية', en: 'MARINE', floor: '#6f7d84', fence: '#5d6a72' },
 };
 
-/* خمسة أقفاص في كل صف، بالترتيب من الشمال للجنوب */
+/* كل نوع في قائمة منطقته: الترتيب عادي ثم مفترس ثم بحري */
 const SPECIES = [
-    [{ ar: 'الزرافة', en: 'GIRAFFE' }, { ar: 'الحمار الوحشي', en: 'ZEBRA' }, { ar: 'الفيل', en: 'ELEPHANT' }, { ar: 'الغزال', en: 'GAZELLE' }, { ar: 'الجمل', en: 'CAMEL' }],
-    [{ ar: 'النعامة', en: 'OSTRICH' }, { ar: 'وحيد القرن', en: 'RHINO' }, { ar: 'الأنتيلوب', en: 'ANTELOPE' }, { ar: 'الكنغر', en: 'KANGAROO' }, { ar: 'البيسون', en: 'BISON' }],
-    [{ ar: 'الأسد', en: 'LION' }, { ar: 'النمر', en: 'TIGER' }, { ar: 'الفهد', en: 'CHEETAH' }, { ar: 'الضبع', en: 'HYENA' }, { ar: 'الذئب', en: 'WOLF' }],
-    [{ ar: 'الدب', en: 'BEAR' }, { ar: 'التمساح', en: 'CROCODILE' }, { ar: 'اليغور', en: 'JAGUAR' }, { ar: 'الوشق', en: 'LYNX' }, { ar: 'الكوبرا', en: 'COBRA' }],
-    [{ ar: 'الدلفين', en: 'DOLPHIN' }, { ar: 'القرش', en: 'SHARK' }, { ar: 'الفقمة', en: 'SEAL' }, { ar: 'السلحفاة البحرية', en: 'SEA TURTLE' }, { ar: 'الأخطبوط', en: 'OCTOPUS' }],
+    [{ ar: 'الزرافة', en: 'GIRAFFE' }, { ar: 'الحمار الوحشي', en: 'ZEBRA' }, { ar: 'الفيل', en: 'ELEPHANT' }, { ar: 'الغزال', en: 'GAZELLE' }, { ar: 'الجمل', en: 'CAMEL' }, { ar: 'النعامة', en: 'OSTRICH' }, { ar: 'وحيد القرن', en: 'RHINO' }],
+    [{ ar: 'الأنتيلوب', en: 'ANTELOPE' }, { ar: 'الكنغر', en: 'KANGAROO' }, { ar: 'البيسون', en: 'BISON' }, { ar: 'الأيل', en: 'DEER' }, { ar: 'الموظ', en: 'MOOSE' }, { ar: 'فرس النهر', en: 'HIPPO' }, { ar: 'الخنزير البري', en: 'WARTHOG' }],
+    [{ ar: 'اللاما', en: 'LLAMA' }, { ar: 'الألبكة', en: 'ALPACA' }, { ar: 'التابير', en: 'TAPIR' }, { ar: 'الأوكابي', en: 'OKAPI' }, { ar: 'الوعل', en: 'IBEX' }, { ar: 'المها', en: 'ORYX' }, { ar: 'الجاموس', en: 'BUFFALO' }],
+    [{ ar: 'الأسد', en: 'LION' }, { ar: 'النمر', en: 'TIGER' }, { ar: 'الفهد', en: 'CHEETAH' }, { ar: 'الضبع', en: 'HYENA' }, { ar: 'الذئب', en: 'WOLF' }, { ar: 'الدب', en: 'BEAR' }, { ar: 'التمساح', en: 'CROCODILE' }],
+    [{ ar: 'اليغور', en: 'JAGUAR' }, { ar: 'الوشق', en: 'LYNX' }, { ar: 'الكوبرا', en: 'COBRA' }, { ar: 'النمر المرقط', en: 'LEOPARD' }, { ar: 'الفهد الأسود', en: 'PANTHER' }, { ar: 'ابن آوى', en: 'JACKAL' }, { ar: 'الثعلب', en: 'FOX' }],
+    [{ ar: 'الدلفين', en: 'DOLPHIN' }, { ar: 'القرش', en: 'SHARK' }, { ar: 'الفقمة', en: 'SEAL' }, { ar: 'السلحفاة البحرية', en: 'SEA TURTLE' }, { ar: 'الأخطبوط', en: 'OCTOPUS' }, { ar: 'الحوت', en: 'WHALE' }, { ar: 'الفظ', en: 'WALRUS' }],
+    [{ ar: 'أسد البحر', en: 'SEA LION' }, { ar: 'البطريق', en: 'PENGUIN' }, { ar: 'الشفنين', en: 'MANTA RAY' }, { ar: 'قنديل البحر', en: 'JELLYFISH' }, { ar: 'نجم البحر', en: 'STARFISH' }, { ar: 'السلطعون', en: 'CRAB' }, { ar: 'السمكة المنتفخة', en: 'PUFFERFISH' }],
 ];
+
+/* الأنواع متجمعة بالمنطقة: 21 عادية، 14 مفترسة، 14 بحرية */
+const ZONE_SPECIES = {
+    herbivore: [...SPECIES[0], ...SPECIES[1], ...SPECIES[2]],
+    predator: [...SPECIES[3], ...SPECIES[4]],
+    marine: [...SPECIES[5], ...SPECIES[6]],
+};
 
 /* ------------------------------ أدوات صغيرة ------------------------------ */
 
@@ -280,16 +291,16 @@ export function buildZoo(scene, world) {
 
     /* ساحة المدخل */
     const esplanade = new THREE.Mesh(
-        new THREE.PlaneGeometry(170, 96),
+        new THREE.PlaneGeometry(200, 72),
         new THREE.MeshStandardMaterial({ color: '#c3bcab', roughness: 0.95 }),
     );
     esplanade.rotation.x = -Math.PI / 2;
-    esplanade.position.set(0, 0.05, L.gateZ + 40);
+    esplanade.position.set(0, 0.05, L.gateZ + 34);
     esplanade.receiveShadow = true;
     paths.add(esplanade);
 
     /* طريق الوصول من بره */
-    paths.add(ribbon([[0, 720], [0, L.gateZ + 20]], 34, PATH));
+    paths.add(ribbon([[0, 955], [0, L.gateZ + 20]], 32, PATH));
 
     /* الميدان */
     const plaza = new THREE.Mesh(
@@ -301,24 +312,28 @@ export function buildZoo(scene, world) {
     plaza.receiveShadow = true;
     paths.add(plaza);
 
-    /* أربع مسارات بتتفرع من الميدان على الأربع شريانات */
-    L.arteries.forEach((x) => {
+    /* أربع مسارات بتتفرع من الميدان، وواحد طالع في النص */
+    [-580, -290, 290, 580].forEach((x) => {
         const s = Math.sign(x);
         paths.add(ribbon(
-            [[0, L.plaza.z - 40], [s * 26, 440], [s * Math.abs(x) * 0.55, 405], [x, 380], [x, 356]],
+            [[0, L.plaza.z - 34], [s * 40, L.plaza.z - 70], [x * 0.66, 745], [x, 734]],
             L.walk,
             PATH,
         ));
     });
+    paths.add(ribbon([[0, L.plaza.z - 34], [0, 736]], L.walk, PATH));
+
+    /* ممر عرضي فوق بيوزع على كل الشريانات */
+    paths.add(ribbon([[-880, 730], [0, 730], [880, 730]], L.walk, PATH));
 
     /* الشريانات الشمالية-الجنوبية */
     L.arteries.forEach((x) => {
-        paths.add(ribbon([[x, 360], [x, -120], [x, -540]], L.walk, PATH));
+        paths.add(ribbon([[x, 734], [x, -200], [x, -652]], L.walk, PATH));
     });
 
     /* ممرات عرضية بين الصفوف */
-    [355, 188, 4, -180, -364, -540].forEach((z) => {
-        paths.add(ribbon([[-443, z], [0, z], [443, z]], L.walk, PATH));
+    [490, 190, -110, -410, -652].forEach((z) => {
+        paths.add(ribbon([[-880, z], [0, z], [880, z]], L.walk, PATH));
     });
 
     /* ---------------------------- السور ---------------------------- */
@@ -327,16 +342,20 @@ export function buildZoo(scene, world) {
     const wallH = 8;
     [-1, 1].forEach((s) => {
         const x1 = s * 62;
-        const x2 = s * 500;
+        const x2 = s * L.park.x;
         bar(x1, L.gateZ, x2, L.gateZ, 0, 4, wallH, WALL);
-        for (let x = Math.min(x1, x2) + 30; x < Math.max(x1, x2); x += 60) {
+        for (let x = Math.min(x1, x2) + 34; x < Math.max(x1, x2); x += 62) {
             bx(x, L.gateZ, 10, 12, 10, '#b3ab9b');
         }
     });
-    /* حيطة خلفية وسورين على الجناب */
-    bar(-500, L.gateZ, -500, -600, 0, 4, 6, WALL);
-    bar(500, L.gateZ, 500, -600, 0, 4, 6, WALL);
-    bar(-500, -600, 500, -600, 0, 4, 6, WALL);
+    /* سورين على الجناب وسور خلفي */
+    [-1, 1].forEach((s) => {
+        bar(s * L.park.x, L.gateZ, s * L.park.x, L.park.zBack, 0, 4, 7, WALL);
+        for (let z = L.gateZ - 40; z > L.park.zBack; z -= 62) {
+            bx(s * L.park.x, z, 9, 11, 9, '#b3ab9b');
+        }
+    });
+    bar(-L.park.x, L.park.zBack, L.park.x, L.park.zBack, 0, 4, 7, WALL);
 
     /* ---------------------------- المدخل ---------------------------- */
 
@@ -572,9 +591,10 @@ export function buildZoo(scene, world) {
     }
 
     let penIndex = 0;
-    L.rows.forEach((row, ri) => {
+    L.rows.forEach((row) => {
         L.cols.forEach((cx, ci) => {
-            buildPen(cx, row.z, row.zone, SPECIES[ri][ci], penIndex);
+            const species = ZONE_SPECIES[row.zone][ci % ZONE_SPECIES[row.zone].length];
+            buildPen(cx, row.z, row.zone, species, penIndex);
             penIndex += 1;
         });
     });
@@ -597,9 +617,9 @@ export function buildZoo(scene, world) {
             group.add(banner);
         });
     };
-    zoneArch(355, 'herbivore');
-    zoneArch(4, 'predator');
-    zoneArch(-364, 'marine');
+    zoneArch(730, 'herbivore');
+    zoneArch(190, 'predator');
+    zoneArch(-410, 'marine');
 
     /* ---------------------------- شجر وأعمدة نور ---------------------------- */
 
@@ -611,26 +631,34 @@ export function buildZoo(scene, world) {
         ball.push(M(x + r * 0.4, th + r * 0.1, z - r * 0.3, r * 0.75, r * 0.7, r * 0.75), '#478a4b');
     };
 
-    /* جناب ساحة المدخل */
-    for (let i = 0; i < 26; i += 1) {
-        const s = i % 2 ? 1 : -1;
-        const tz = between(L.gateZ + 8, 700);
-        const inner = tz > L.gateZ + 4 ? 172 : 100;
-        treeAt(s * between(inner, 320), tz, between(0.8, 1.2));
+    /* حزام شجر بره السور، على الأرض الفاضية حوالين الحديقة */
+    for (let i = 0; i < 150; i += 1) {
+        const side = i % 4;
+        let x;
+        let z;
+        if (side === 0) { x = between(-940, -905); z = between(-950, 870); }
+        else if (side === 1) { x = between(905, 940); z = between(-950, 870); }
+        else if (side === 2) { x = between(-940, 940); z = between(-950, -905); }
+        else { x = between(-300, 300); z = between(890, 945); if (Math.abs(x) < 150) continue; }
+        treeAt(x, z, between(0.8, 1.5));
     }
-    /* الحواف الخارجية */
-    for (let i = 0; i < 40; i += 1) {
-        const s = i % 2 ? 1 : -1;
-        treeAt(s * between(455, 505), between(-580, 545), between(0.9, 1.4));
+    /* شجيرات صغيرة وسط الحشيش بره السور */
+    for (let i = 0; i < 90; i += 1) {
+        const x = between(-940, 940);
+        const z = between(-950, 940);
+        if (Math.abs(x) < 902 && z < 884 && z > -902) continue;
+        ball.push(M(x, 2.2, z, 9, 5, 9), rnd() > 0.5 ? '#2f5d34' : '#3a6b3c');
     }
-    for (let i = 0; i < 22; i += 1) {
-        treeAt(between(-480, 480), between(-600, -555), between(0.9, 1.3));
+    /* شجر جوّه الحديقة على جناب الميدان والمدخل */
+    for (let i = 0; i < 20; i += 1) {
+        const s = i % 2 ? 1 : -1;
+        treeAt(s * between(300, 700), between(760, 860), between(0.8, 1.2));
     }
     /* حوّل الميدان */
-    for (let i = 0; i < 14; i += 1) {
-        const a = (i / 14) * Math.PI * 2;
-        const r = L.plaza.r + 18;
-        treeAt(Math.cos(a) * r, L.plaza.z + Math.sin(a) * r, 0.75);
+    for (let i = 0; i < 12; i += 1) {
+        const a = (i / 12) * Math.PI * 2;
+        const r = L.plaza.r + 16;
+        treeAt(Math.cos(a) * r, L.plaza.z + Math.sin(a) * r, 0.7);
     }
 
     /* أعمدة نور على الطريق والشريانات */
@@ -638,14 +666,14 @@ export function buildZoo(scene, world) {
         tube(x, z, 0.9, 14, '#5c666f');
         glow.push(M(x, 14.6, z, 3.2, 2.6, 3.2), '#ffcf8a');
     };
-    [L.gateZ + 40, L.gateZ + 85, L.gateZ + 130].forEach((z) => {
+    [L.gateZ - 18, L.gateZ - 52].forEach((z) => {
         lamp(-26, z);
         lamp(26, z);
     });
     L.arteries.forEach((x) => {
-        [330, 250, 130, 40, -60, -150, -240, -330, -430].forEach((z) => {
-            lamp(x + 15, z);
-            lamp(x - 15, z + 80);
+        [600, 430, 250, 100, -80, -250, -420, -600].forEach((z) => {
+            lamp(x + 14, z);
+            lamp(x - 14, z + 100);
         });
     });
 
@@ -688,13 +716,13 @@ export function buildZoo(scene, world) {
         passGate,
         update,
         opening: {
-            pos: new THREE.Vector3(62, 132, 806),
-            target: new THREE.Vector3(0, 8, 338),
+            pos: new THREE.Vector3(112, 152, 1112),
+            target: new THREE.Vector3(0, 12, 556),
         },
         overview: {
-            pos: new THREE.Vector3(0, 900, 620),
-            target: new THREE.Vector3(0, 0, 20),
+            pos: new THREE.Vector3(0, 1250, 720),
+            target: new THREE.Vector3(0, 0, -40),
         },
-        bounds: { x: 500, z0: -600, z1: 640 },
+        bounds: { x: L.park.x, z0: L.park.zBack, z1: L.gateZ },
     };
 }

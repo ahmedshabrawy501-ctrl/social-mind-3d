@@ -39,12 +39,38 @@ const SPECIES = {
     SEAL: { fish: true, len: 7, hgt: 2.8, wid: 2.8, body: '#7a6a58', belly: '#9a8a76', fin: false },
     'SEA TURTLE': { fish: true, len: 6, hgt: 2, wid: 5, body: '#5f7a4a', belly: '#8a9a6a', fin: false, flat: true },
     OCTOPUS: { fish: true, len: 5, hgt: 3.4, wid: 5, body: '#a05a6a', belly: '#c08090', fin: false, round: true },
+
+    /* ------------------------------ زيادة الأنواع ------------------------------ */
+    DEER: { len: 8, hgt: 4, wid: 3.4, legH: 5, neck: 2.8, neckTilt: 0.5, head: 2, body: '#a97f52', belly: '#c9a479', leg: '#8d6842', horn: true },
+    MOOSE: { len: 11, hgt: 6, wid: 5.4, legH: 6, neck: 2.4, neckTilt: 0.3, head: 3, body: '#5a4632', belly: '#6b5540', leg: '#4a3826', horn: true },
+    HIPPO: { len: 11, hgt: 5, wid: 6.4, legH: 2.4, neck: 1.4, neckTilt: 0.15, head: 3.6, body: '#7d7a78', belly: '#8f8c8a', leg: '#6e6b69' },
+    WARTHOG: { len: 6.5, hgt: 3.4, wid: 3.4, legH: 3, neck: 1.8, neckTilt: 0.3, head: 2.2, body: '#8a7355', belly: '#a08a6a', leg: '#75604a' },
+    LLAMA: { len: 7.5, hgt: 4, wid: 3.4, legH: 5.4, neck: 4.4, neckTilt: 0.22, head: 2.1, body: '#d9c9a8', belly: '#efe4cc', leg: '#c2b090' },
+    ALPACA: { len: 6.5, hgt: 3.6, wid: 3.2, legH: 4, neck: 3.4, neckTilt: 0.25, head: 1.9, body: '#e6dcc4', belly: '#f4ecdc', leg: '#cfc4a8' },
+    TAPIR: { len: 8, hgt: 4.2, wid: 3.8, legH: 4, neck: 2, neckTilt: 0.3, head: 2.4, body: '#4a4a4a', belly: '#5e5e5e', leg: '#3a3a3a', longSnout: true },
+    OKAPI: { len: 8, hgt: 4.2, wid: 3.6, legH: 5, neck: 3, neckTilt: 0.35, head: 2.2, body: '#6b4a3a', belly: '#8a6450', leg: '#e0d6c4' },
+    IBEX: { len: 7, hgt: 3.8, wid: 3.2, legH: 4.4, neck: 2.4, neckTilt: 0.4, head: 2, body: '#9a8a6a', belly: '#b3a488', leg: '#877a5c', horn: true },
+    ORYX: { len: 7.5, hgt: 3.8, wid: 3.2, legH: 4.6, neck: 2.6, neckTilt: 0.45, head: 2, body: '#e0dcd0', belly: '#f0ede6', leg: '#c9c4b6', horn: true },
+    BUFFALO: { len: 11, hgt: 5.4, wid: 5.6, legH: 3.2, neck: 2, neckTilt: 0.25, head: 3.2, body: '#3f3a33', belly: '#4e4840', leg: '#332f29', mane: true },
+    LEOPARD: { len: 8.5, hgt: 4, wid: 3.8, legH: 4, neck: 2.2, neckTilt: 0.3, head: 2.4, body: '#d9a94a', belly: '#f0e0c0', leg: '#c49a3e' },
+    PANTHER: { len: 9, hgt: 4.2, wid: 4, legH: 4, neck: 2.2, neckTilt: 0.32, head: 2.5, body: '#2f2f33', belly: '#3d3d42', leg: '#26262a' },
+    JACKAL: { len: 7, hgt: 3.6, wid: 3.2, legH: 3.6, neck: 2, neckTilt: 0.35, head: 2.1, body: '#a89468', belly: '#c0ad80', leg: '#8f7d55' },
+    FOX: { len: 6, hgt: 3.2, wid: 2.8, legH: 2.8, neck: 1.8, neckTilt: 0.35, head: 2, body: '#c96a2f', belly: '#e8e0d0', leg: '#a85526' },
+    WHALE: { fish: true, len: 17, hgt: 5.5, wid: 5.5, body: '#4a5a6a', belly: '#8fa0b0', fin: true },
+    WALRUS: { fish: true, len: 10, hgt: 4.4, wid: 4.6, body: '#7a6a58', belly: '#9a8a76', fin: false },
+    'SEA LION': { fish: true, len: 8, hgt: 3.2, wid: 3.2, body: '#6a5a48', belly: '#8a7a66', fin: false },
+    PENGUIN: { fish: true, len: 5, hgt: 4.2, wid: 3.4, body: '#2a2f36', belly: '#e8e4dc', fin: false },
+    'MANTA RAY': { fish: true, len: 8, hgt: 1.4, wid: 11, body: '#4a4a52', belly: '#6a6a74', fin: false, flat: true },
+    JELLYFISH: { fish: true, len: 4, hgt: 4, wid: 4, body: '#c07a9a', belly: '#e0a0bc', fin: false, round: true },
+    STARFISH: { fish: true, len: 5, hgt: 1.2, wid: 5, body: '#c9704a', belly: '#e0906a', fin: false, flat: true },
+    CRAB: { fish: true, len: 6, hgt: 1.8, wid: 7, body: '#b54a3a', belly: '#d06a58', fin: false, flat: true },
+    PUFFERFISH: { fish: true, len: 4, hgt: 4, wid: 4, body: '#c9a03a', belly: '#e0c070', fin: false, round: true },
 };
 
 const DEFAULT = SPECIES.GAZELLE;
 
 /* الحيوانات مكبّرة عن مقاسها الحقيقي شوية عشان تبان من بعيد */
-const WORLD_SCALE = 1.75;
+const WORLD_SCALE = 2.15;
 
 const boxGeo = new THREE.BoxGeometry(1, 1, 1);
 const sphereGeo = new THREE.SphereGeometry(0.5, 10, 8);

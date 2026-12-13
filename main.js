@@ -32,7 +32,7 @@ renderer.toneMappingExposure = 1.32;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#080a0d');
-scene.fog = new THREE.Fog('#18242f', 620, 2100);
+scene.fog = new THREE.Fog('#18242f', 900, 3000);
 
 const camera = new THREE.PerspectiveCamera(stage0.w / stage0.h < 0.85 ? 58 : 44, stage0.w / stage0.h, 1, 14000);
 camera.position.set(24, 14, 32);
@@ -91,8 +91,8 @@ sun.shadow.camera.top = 320;
 sun.shadow.camera.bottom = -320;
 sun.shadow.camera.near = 1;
 sun.shadow.camera.far = 900;
-sun.shadow.bias = -0.0005;
-sun.shadow.normalBias = 0.025;
+sun.shadow.bias = -0.0009;
+sun.shadow.normalBias = 0.08;
 sun.shadow.radius = 2.2;
 scene.add(sun);
 
@@ -138,7 +138,7 @@ function sphere(r, color, opts = {}) {
 const world = new THREE.Group();
 scene.add(world);
 
-const GROUND = { size: 1920, reach: 720, tile: 6.667 };
+const GROUND = { size: 1920, reach: 880, tile: 6.667 };
 
 function groundTexture() {
     const c = document.createElement('canvas');
@@ -384,8 +384,8 @@ function animate() {
 
     /* الضباب مربوط بمسافة الكاميرا: الأرض البعيدة دايمًا بتذوب في السما */
     const viewDist = camera.position.distanceTo(controls.target);
-    scene.fog.near = Math.max(380, viewDist * 0.72);
-    scene.fog.far = Math.max(1500, viewDist * 2.1);
+    scene.fog.near = Math.max(520, viewDist * 0.95);
+    scene.fog.far = Math.max(2400, viewDist * 2.7);
 
     /* الشمس بتتبع النقطة اللي الكاميرا بتبص عليها، وتغطية الشادو بتكبر
        مع بعد الكاميرا عشان الحد بتاعها يفضل بره الكادر. */
@@ -413,6 +413,8 @@ function fitStage() {
     const { w, h } = stageSize();
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    /* نسبة البكسل بتتظبط مع كل تغيير في المقاس، مش مرة واحدة عند التحميل */
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
 }
 
@@ -437,14 +439,22 @@ if (camOverride) camera.position.copy(camOverride);
 if (lookOverride) controls.target.copy(lookOverride);
 controls.update();
 
+/* أول كادر: بنقيس المقاس بعد ما الصفحة تستقر، وبنرسم مرتين قبل ما نشيل الستارة
+   عشان أول حاجة تبان تكون كادر كامل بالحجم الصح مش وميض */
+fitStage();
+camera.updateProjectionMatrix();
 renderer.render(scene, camera);
 requestAnimationFrame(animate);
 
 const loader = document.getElementById('loader');
 if (loader) {
     requestAnimationFrame(() => {
-        loader.classList.add('is-done');
-        setTimeout(() => loader.remove(), 600);
+        requestAnimationFrame(() => {
+            fitStage();
+            renderer.render(scene, camera);
+            loader.classList.add('is-done');
+            setTimeout(() => loader.remove(), 600);
+        });
     });
 }
 
