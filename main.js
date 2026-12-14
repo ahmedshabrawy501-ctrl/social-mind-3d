@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { buildZoo, CONFIG as ZOO } from './zoo.js?v=52';
-import { createLedger } from './tickets.js?v=52';
-import { createSky } from './sky.js?v=52';
-import { createDayClock } from './dayclock.js?v=52';
-import { createVisitors } from './visitors.js?v=52';
-import { createKeepers } from './keepers.js?v=52';
-import { createWild } from './wild.js?v=52';
+import { buildZoo, CONFIG as ZOO } from './zoo.js?v=53';
+import { createLedger } from './tickets.js?v=53';
+import { createSky } from './sky.js?v=53';
+import { createDayClock } from './dayclock.js?v=53';
+import { createVisitors } from './visitors.js?v=53';
+import { createKeepers } from './keepers.js?v=53';
+import { createWild } from './wild.js?v=53';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)
@@ -131,7 +131,7 @@ function sphere(r, color, opts = {}) {
 const world = new THREE.Group();
 scene.add(world);
 
-const GROUND = { size: 1920, reach: 880, tile: 6.667 };
+const GROUND = { size: 2600, reach: 880, tile: 6.667 };
 
 function groundTexture() {
     const c = document.createElement('canvas');
