@@ -21,6 +21,10 @@ const SIZE = {
     FOX: 8, WOLF: 12, BEAR: 17, ANACONDA: 7, LIZARD: 5, KESTREL: 6,
     HAMMERHEAD: 9, DUGONG: 12, LIONFISH: 6, PARROTFISH: 7, CLOWNFISH: 4,
     BUTTERFLYFISH: 4,
+    'CAPE BUFFALO': 18, 'MOUNTAIN HARE': 8, 'GREEN IGUANA': 10, 'ROE DEER': 15,
+    'GIANT ANTEATER': 12, 'TUFTED CAPUCHIN': 10,
+    'BOTTLENOSE DOLPHIN': 20, PIRANHA: 7, 'GREEN SEA TURTLE': 14, PIKE: 12,
+    'REEF SHARK': 18, 'RINGED SEAL': 14,
 };
 
 const ACTIVE_RADIUS = 340;   /* جوه الدايرة دي الحيوان بيتحرك ويتنفّس */
@@ -78,7 +82,7 @@ export function createFarm() {
             if (!model) return;
             const marine = pen.zone === 'marine';
             const baseY = marine ? 2.2 : 0.1;
-            const half = 62;
+            const half = 56;
 
             /* الأسرة بتتجمع حوالين نقطة واحدة جوه القفص */
             const fx = pen.cx + (Math.random() - 0.5) * 40;
@@ -140,7 +144,7 @@ export function createFarm() {
     /* ------------------------------ السلوك ------------------------------ */
 
     function pickTarget(a) {
-        const half = 58;
+        const half = 52;
         a.target.set(
             a.pen.cx + (Math.random() - 0.5) * half * 2,
             a.baseY,

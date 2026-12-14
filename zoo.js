@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createFarm } from './animals.js?v=56';
+import { createFarm } from './animals.js?v=57';
 
 /* ==========================================================================
  * حديقة الحياة البرية — التخطيط والمدخل والأقفاص وشباك التذاكر
@@ -22,16 +22,18 @@ const L = {
     gateZ: 880,
     park: { x: 900, zBack: -900 },
     plaza: { z: 828, r: 56 },
-    pen: 180,
+    pen: 160,
     pitch: 280,
     cols: [-725, -435, -145, 145, 435, 725],
     rows: [
         { z: 660, zone: 'herbivore' },
-        { z: 380, zone: 'herbivore' },
-        { z: 100, zone: 'herbivore' },
-        { z: -180, zone: 'predator' },
-        { z: -460, zone: 'predator' },
-        { z: -740, zone: 'marine' },
+        { z: 455, zone: 'herbivore' },
+        { z: 250, zone: 'herbivore' },
+        { z: 45, zone: 'herbivore' },
+        { z: -160, zone: 'predator' },
+        { z: -365, zone: 'predator' },
+        { z: -570, zone: 'marine' },
+        { z: -775, zone: 'marine' },
     ],
     arteries: [-857, -580, -290, 0, 290, 580, 857],
     lawn: { w: 1800, d: 1780, cz: -10 },
@@ -66,6 +68,12 @@ const ZONE_SPECIES = {
         { ar: 'السنجاب', en: 'SQUIRREL', file: 'squirrel' },
         { ar: 'الكابيبارا', en: 'CAPYBARA', file: 'capybara' },
         { ar: 'الإمبالا', en: 'IMPALA', file: 'impala' },
+        { ar: 'الجاموس الأفريقي', en: 'CAPE BUFFALO', file: 'cape_buffalo' },
+        { ar: 'الأرنب الجبلي', en: 'MOUNTAIN HARE', file: 'mountain_hare' },
+        { ar: 'الإغوانا الخضراء', en: 'GREEN IGUANA', file: 'green_iguana' },
+        { ar: 'اليحمور', en: 'ROE DEER', file: 'roe_deer' },
+        { ar: 'آكل النمل الكبير', en: 'GIANT ANTEATER', file: 'giant_anteater' },
+        { ar: 'سعدان الكبوشي', en: 'TUFTED CAPUCHIN', file: 'tufted_capuchin' },
     ],
     predator: [
         { ar: 'الأسد', en: 'LION', file: 'lion' },
@@ -88,6 +96,12 @@ const ZONE_SPECIES = {
         { ar: 'سمكة الأسد', en: 'LIONFISH', file: 'lionfish' },
         { ar: 'السمكة الببغاء', en: 'PARROTFISH', file: 'parrotfish' },
         { ar: 'سمكة الفراشة', en: 'BUTTERFLYFISH', file: 'butterflyfish' },
+        { ar: 'الدلفين', en: 'BOTTLENOSE DOLPHIN', file: 'bottlenose_dolphin' },
+        { ar: 'السمكة الضارية', en: 'PIRANHA', file: 'piranha' },
+        { ar: 'السلحفاة البحرية', en: 'GREEN SEA TURTLE', file: 'green_sea_turtle' },
+        { ar: 'سمك الكراكي', en: 'PIKE', file: 'pike' },
+        { ar: 'قرش الشعاب', en: 'REEF SHARK', file: 'reef_shark' },
+        { ar: 'فقمة الحلقات', en: 'RINGED SEAL', file: 'ringed_seal' },
     ],
 };
 
@@ -376,11 +390,11 @@ export function buildZoo(scene, world) {
 
     /* الشريانات الشمالية-الجنوبية */
     L.arteries.forEach((x) => {
-        paths.add(ribbon([[x, 754], [x, -300], [x, -834]], L.walk, PATH));
+        paths.add(ribbon([[x, 754], [x, -300], [x, -860]], L.walk, PATH));
     });
 
     /* ممرات عرضية بين الصفوف */
-    [520, 240, -40, -320, -600, -834].forEach((z) => {
+    [557, 352, 147, -58, -263, -468, -673].forEach((z) => {
         paths.add(ribbon([[-880, z], [0, z], [880, z]], L.walk, PATH));
     });
 
@@ -674,8 +688,8 @@ export function buildZoo(scene, world) {
         });
     };
     zoneArch(750, 'herbivore');
-    zoneArch(-40, 'predator');
-    zoneArch(-600, 'marine');
+    zoneArch(-58, 'predator');
+    zoneArch(-468, 'marine');
 
     /* ---------------------------- شجر وأعمدة نور ---------------------------- */
 
@@ -742,7 +756,7 @@ export function buildZoo(scene, world) {
         lamp(26, z);
     });
     L.arteries.forEach((x) => {
-        [640, 480, 300, 140, -60, -220, -400, -560, -700].forEach((z) => {
+        [640, 435, 230, 25, -180, -385, -590, -760].forEach((z) => {
             lamp(x + 14, z);
             lamp(x - 14, z + 100);
         });
@@ -787,7 +801,7 @@ export function buildZoo(scene, world) {
         routes: {
             gateZ: L.gateZ,
             arteries: L.arteries.slice(),
-            crossZ: [750, 520, 240, -40, -320, -600, -834],
+            crossZ: [750, 557, 352, 147, -58, -263, -468, -673],
             cols: L.cols.slice(),
             rows: L.rows.map((r) => r.z),
             plazaZ: L.plaza.z,
