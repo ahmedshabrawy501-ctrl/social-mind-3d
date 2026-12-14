@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { buildZoo, CONFIG as ZOO } from './zoo.js?v=53';
-import { createLedger } from './tickets.js?v=53';
-import { createSky } from './sky.js?v=53';
-import { createDayClock } from './dayclock.js?v=53';
-import { createVisitors } from './visitors.js?v=53';
-import { createKeepers } from './keepers.js?v=53';
-import { createWild } from './wild.js?v=53';
+import { buildZoo, CONFIG as ZOO } from './zoo.js?v=54';
+import { createLedger } from './tickets.js?v=54';
+import { createSky } from './sky.js?v=54';
+import { createDayClock } from './dayclock.js?v=54';
+import { createVisitors } from './visitors.js?v=54';
+import { createKeepers } from './keepers.js?v=54';
+import { createWild } from './wild.js?v=54';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)
@@ -131,7 +131,7 @@ function sphere(r, color, opts = {}) {
 const world = new THREE.Group();
 scene.add(world);
 
-const GROUND = { size: 2600, reach: 880, tile: 6.667 };
+const GROUND = { size: 3200, reach: 880, tile: 6.667 };
 
 function groundTexture() {
     const c = document.createElement('canvas');
@@ -474,7 +474,7 @@ const ledger = createLedger({ keyProvider: () => dayClock.dayKey() });
 
 /* الزوار: بيدخلوا ويخرجوا ويحركوا شباك التذاكر بنفسهم */
 visitors = createVisitors({ scene: world, routes: zoo.routes, ledger, gate: zoo, dayClock });
-keepers = createKeepers({ scene: world, routes: zoo.routes });
+keepers = createKeepers({ scene: world, routes: zoo.routes, dayClock });
 wild = createWild({ scene: world });
 wild.finish().then((info) => { window.__wild = info; });
 window.__zoo = { zoo, visitors, keepers, wild, ledger, dayClock, scene };
