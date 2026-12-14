@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createFarm } from './animals.js?v=47';
+import { createFarm } from './animals.js?v=48';
 
 /* ==========================================================================
  * حديقة الحياة البرية — التخطيط والمدخل والأقفاص وشباك التذاكر
@@ -746,6 +746,15 @@ export function buildZoo(scene, world) {
 
     return {
         group,
+        routes: {
+            gateZ: L.gateZ,
+            arteries: L.arteries.slice(),
+            crossZ: [750, 520, 240, -40, -320, -600, -834],
+            cols: L.cols.slice(),
+            rows: L.rows.map((r) => r.z),
+            plazaZ: L.plaza.z,
+            walk: L.walk,
+        },
         setTicketState,
         passGate,
         update,
