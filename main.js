@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { buildZoo, CONFIG as ZOO } from './zoo.js?v=51';
-import { createLedger } from './tickets.js?v=51';
-import { createSky } from './sky.js?v=51';
-import { createDayClock } from './dayclock.js?v=51';
-import { createVisitors } from './visitors.js?v=51';
-import { createKeepers } from './keepers.js?v=51';
+import { buildZoo, CONFIG as ZOO } from './zoo.js?v=52';
+import { createLedger } from './tickets.js?v=52';
+import { createSky } from './sky.js?v=52';
+import { createDayClock } from './dayclock.js?v=52';
+import { createVisitors } from './visitors.js?v=52';
+import { createKeepers } from './keepers.js?v=52';
+import { createWild } from './wild.js?v=52';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)
@@ -166,6 +167,7 @@ world.add(ground);
 const zoo = buildZoo(scene, world);
 let visitors = null;
 let keepers = null;
+let wild = null;
 
 /* ---------------------------- الكاميرا ---------------------------- */
 
@@ -409,6 +411,7 @@ function animate() {
     if (keepers) {
         try { keepers.update(dt); } catch (err) { window.__zooErr2 = String(err && err.stack || err); }
     }
+    if (wild) wild.update(dt, controls.target);
 
     controls.update();
     renderer.render(scene, camera);
@@ -472,7 +475,9 @@ const ledger = createLedger({ keyProvider: () => dayClock.dayKey() });
 /* الزوار: بيدخلوا ويخرجوا ويحركوا شباك التذاكر بنفسهم */
 visitors = createVisitors({ scene: world, routes: zoo.routes, ledger, gate: zoo, dayClock });
 keepers = createKeepers({ scene: world, routes: zoo.routes });
-window.__zoo = { zoo, visitors, keepers, ledger, dayClock, scene };
+wild = createWild({ scene: world });
+wild.finish().then((info) => { window.__wild = info; });
+window.__zoo = { zoo, visitors, keepers, wild, ledger, dayClock, scene };
 const $ = (id) => document.getElementById(id);
 
 const hudEls = {

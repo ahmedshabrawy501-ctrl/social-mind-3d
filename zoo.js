@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createFarm } from './animals.js?v=51';
+import { createFarm } from './animals.js?v=52';
 
 /* ==========================================================================
  * حديقة الحياة البرية — التخطيط والمدخل والأقفاص وشباك التذاكر
@@ -312,6 +312,24 @@ export function buildZoo(scene, world) {
     lawn.position.set(0, 0.03, L.lawn.cz);
     lawn.receiveShadow = true;
     group.add(lawn);
+
+    /* حشيش بره السور: المساحة اللي الحياة الحرة بتلف فيها */
+    const wildGround = (w, d, x, z) => {
+        const tex = grassTexture();
+        tex.repeat.set(w / 24, d / 24);
+        const m = new THREE.Mesh(
+            new THREE.PlaneGeometry(w, d),
+            new THREE.MeshStandardMaterial({ map: tex, color: '#a9c396', roughness: 0.96 }),
+        );
+        m.rotation.x = -Math.PI / 2;
+        m.position.set(x, 0.02, z);
+        m.receiveShadow = true;
+        group.add(m);
+    };
+    wildGround(2400, 320, 0, 1050);
+    wildGround(2400, 300, 0, -1050);
+    wildGround(300, 1790, -1050, -10);
+    wildGround(300, 1790, 1050, -10);
 
     /* ---------------------------- المسارات ---------------------------- */
 
@@ -675,6 +693,21 @@ export function buildZoo(scene, world) {
         else { x = between(-300, 300); z = between(890, 945); if (Math.abs(x) < 150) continue; }
         treeAt(x, z, between(0.8, 1.5));
     }
+    /* غابة خفيفة أبعد: بتسيب فتحات للحيوانات الحرة */
+    const clearings = [[190, 1045], [-250, 1075], [1075, 320], [1015, -430], [-1030, 640]];
+    const inClearing = (x, z) => clearings.some(([cx, cz]) => Math.hypot(x - cx, z - cz) < 115);
+    for (let i = 0; i < 170; i += 1) {
+        const side = i % 4;
+        let x;
+        let z;
+        if (side === 0) { x = between(-1190, -950); z = between(-1190, 1180); }
+        else if (side === 1) { x = between(950, 1190); z = between(-1190, 1180); }
+        else if (side === 2) { x = between(-1190, 1190); z = between(-1190, -950); }
+        else { x = between(-1190, 1190); z = between(950, 1180); if (Math.abs(x) < 95) continue; }
+        if (inClearing(x, z)) continue;
+        treeAt(x, z, between(0.75, 1.6));
+    }
+
     /* شجيرات صغيرة وسط الحشيش بره السور */
     for (let i = 0; i < 90; i += 1) {
         const x = between(-940, 940);
