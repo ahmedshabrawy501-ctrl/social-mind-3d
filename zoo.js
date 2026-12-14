@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createFarm } from './animals.js?v=61';
+import { createFarm } from './animals.js?v=62';
 
 /* ==========================================================================
  * حديقة الحياة البرية — التخطيط والمدخل والأقفاص وشباك التذاكر
@@ -488,7 +488,7 @@ export function buildZoo(scene, world) {
     group.add(cashBoard);
     tube(boothX - 17, boothZ + 10.6, 1, 15, '#5c666f');
     tube(boothX + 17, boothZ + 10.6, 1, 15, '#5c666f');
-    bx(boothX, boothZ + 10.4, 36, 18, 0.8, '#0b131a', 24);
+
 
     /* بوابات الدخول: ثلاث بوابات دوّارة */
     const turnstiles = [];
