@@ -83,12 +83,18 @@ export function createFarm() {
             /* الأسرة بتتجمع حوالين نقطة واحدة جوه القفص */
             const fx = pen.cx + (Math.random() - 0.5) * 40;
             const fz = pen.cz + (Math.random() - 0.5) * 40;
+            /* كل فرد بيفضل مختلف شوية في المقاس والوقفة، عشان الأسرة
+               تبان أسرة مش أربع نسخ من نفس الحيوان */
             const members = [
                 { k: 1, dx: -22, dz: -8 },
                 { k: 0.86, dx: 22, dz: 6 },
                 { k: 0.55, dx: -6, dz: 24 },
                 { k: 0.34, dx: 20, dz: -22 },
-            ];
+            ].map((m) => ({
+                k: m.k * (0.93 + Math.random() * 0.14),
+                dx: m.dx + (Math.random() - 0.5) * 18,
+                dz: m.dz + (Math.random() - 0.5) * 18,
+            }));
 
             members.forEach((m) => {
                 const obj = cloneSkinned(model.scene);

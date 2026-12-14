@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createFarm } from './animals.js?v=54';
+import { createFarm } from './animals.js?v=55';
 
 /* ==========================================================================
  * حديقة الحياة البرية — التخطيط والمدخل والأقفاص وشباك التذاكر
@@ -51,42 +51,42 @@ const ZONE_SPECIES = {
         { ar: 'الزرافة', en: 'GIRAFFE', file: 'giraffe' },
         { ar: 'الحمار الوحشي', en: 'ZEBRA', file: 'zebra' },
         { ar: 'وحيد القرن', en: 'RHINO', file: 'rhino' },
+        { ar: 'النعامة', en: 'OSTRICH', file: 'ostrich' },
         { ar: 'فرس النهر', en: 'HIPPO', file: 'hippo' },
-        { ar: 'الغزال', en: 'GAZELLE', file: 'gazelle' },
-        { ar: 'الإمبالا', en: 'IMPALA', file: 'impala' },
-        { ar: 'النو الأزرق', en: 'WILDEBEEST', file: 'wildebeest' },
+        { ar: 'الخروف', en: 'SHEEP', file: 'sheep' },
         { ar: 'الخنزير البري', en: 'WARTHOG', file: 'warthog' },
         { ar: 'الموظ', en: 'MOOSE', file: 'moose' },
+        { ar: 'الغزال', en: 'GAZELLE', file: 'gazelle' },
+        { ar: 'البقرة', en: 'COW', file: 'cow' },
         { ar: 'التابير', en: 'TAPIR', file: 'tapir' },
         { ar: 'الحصان', en: 'HORSE', file: 'horse' },
         { ar: 'الأيل', en: 'DEER', file: 'deer' },
-        { ar: 'البقرة', en: 'COW', file: 'cow' },
-        { ar: 'الخروف', en: 'SHEEP', file: 'sheep' },
         { ar: 'الخنزير', en: 'PIG', file: 'pig' },
-        { ar: 'الكابيبارا', en: 'CAPYBARA', file: 'capybara' },
+        { ar: 'النو الأزرق', en: 'WILDEBEEST', file: 'wildebeest' },
         { ar: 'السنجاب', en: 'SQUIRREL', file: 'squirrel' },
-        { ar: 'النعامة', en: 'OSTRICH', file: 'ostrich' },
+        { ar: 'الكابيبارا', en: 'CAPYBARA', file: 'capybara' },
+        { ar: 'الإمبالا', en: 'IMPALA', file: 'impala' },
     ],
     predator: [
         { ar: 'الأسد', en: 'LION', file: 'lion' },
-        { ar: 'الفهد الصياد', en: 'CHEETAH', file: 'cheetah' },
-        { ar: 'النمر المرقط', en: 'LEOPARD', file: 'leopard' },
-        { ar: 'اليغور', en: 'JAGUAR', file: 'jaguar' },
-        { ar: 'الضبع', en: 'HYENA', file: 'hyena' },
-        { ar: 'الوشق', en: 'LYNX', file: 'lynx' },
-        { ar: 'الثعلب', en: 'FOX', file: 'fox' },
-        { ar: 'الذئب', en: 'WOLF', file: 'wolf' },
-        { ar: 'الدب', en: 'BEAR', file: 'bear' },
         { ar: 'الأناكوندا', en: 'ANACONDA', file: 'anaconda' },
-        { ar: 'الورل', en: 'LIZARD', file: 'lizard' },
+        { ar: 'النمر المرقط', en: 'LEOPARD', file: 'leopard' },
         { ar: 'العوسق', en: 'KESTREL', file: 'kestrel' },
+        { ar: 'الدب', en: 'BEAR', file: 'bear' },
+        { ar: 'الثعلب', en: 'FOX', file: 'fox' },
+        { ar: 'الضبع', en: 'HYENA', file: 'hyena' },
+        { ar: 'اليغور', en: 'JAGUAR', file: 'jaguar' },
+        { ar: 'الذئب', en: 'WOLF', file: 'wolf' },
+        { ar: 'الورل', en: 'LIZARD', file: 'lizard' },
+        { ar: 'الوشق', en: 'LYNX', file: 'lynx' },
+        { ar: 'الفهد الصياد', en: 'CHEETAH', file: 'cheetah' },
     ],
     marine: [
         { ar: 'القرش المطرقة', en: 'HAMMERHEAD', file: 'hammerhead' },
+        { ar: 'السمكة المهرجة', en: 'CLOWNFISH', file: 'clownfish' },
         { ar: 'الأطوم', en: 'DUGONG', file: 'dugong' },
         { ar: 'سمكة الأسد', en: 'LIONFISH', file: 'lionfish' },
         { ar: 'السمكة الببغاء', en: 'PARROTFISH', file: 'parrotfish' },
-        { ar: 'السمكة المهرجة', en: 'CLOWNFISH', file: 'clownfish' },
         { ar: 'سمكة الفراشة', en: 'BUTTERFLYFISH', file: 'butterflyfish' },
     ],
 };
@@ -641,10 +641,15 @@ export function buildZoo(scene, world) {
         return index;
     }
 
+    /* كل قفص بياخد النوع اللي بعده في منطقته: مفيش نوع بيتكرر في الحديقة.
+       الترتيب نفسه متظبط عشان كل قفص جنبه يبقى مختلف عنه في الحجم والشكل واللون. */
     let penIndex = 0;
+    const zoneCursor = { herbivore: 0, predator: 0, marine: 0 };
     L.rows.forEach((row) => {
-        L.cols.forEach((cx, ci) => {
-            const species = ZONE_SPECIES[row.zone][ci % ZONE_SPECIES[row.zone].length];
+        L.cols.forEach((cx) => {
+            const list = ZONE_SPECIES[row.zone];
+            const species = list[zoneCursor[row.zone] % list.length];
+            zoneCursor[row.zone] += 1;
             buildPen(cx, row.z, row.zone, species, penIndex);
             penIndex += 1;
         });
