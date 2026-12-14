@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { buildZoo, CONFIG as ZOO } from './zoo.js?v=58';
-import { createLedger } from './tickets.js?v=58';
-import { createSky } from './sky.js?v=58';
-import { createDayClock } from './dayclock.js?v=58';
-import { createVisitors } from './visitors.js?v=58';
-import { createKeepers } from './keepers.js?v=58';
+import { buildZoo, CONFIG as ZOO } from './zoo.js?v=59';
+import { createLedger } from './tickets.js?v=59';
+import { createSky } from './sky.js?v=59';
+import { createDayClock } from './dayclock.js?v=59';
+import { createVisitors } from './visitors.js?v=59';
+import { createKeepers } from './keepers.js?v=59';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)
@@ -94,7 +94,8 @@ const sky = createSky({ scene, sun, fill, hemi, ambient, renderer });
 const dayClock = createDayClock();
 
 /* ?tod=0.9 — بتفتح الصفحة على وقت معين من اليوم (للتجربة وللعرض) */
-const todParam = Number(new URLSearchParams(location.search).get('tod'));
+const todRaw = new URLSearchParams(location.search).get('tod');
+const todParam = todRaw === null ? NaN : Number(todRaw);
 if (Number.isFinite(todParam) && todParam >= 0 && todParam < 1) dayClock.setTime(todParam);
 let timeOfDay = dayClock.time;
 sky.setTime(timeOfDay);
