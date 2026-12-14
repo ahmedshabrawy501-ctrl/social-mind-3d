@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { buildZoo, CONFIG as ZOO } from './zoo.js?v=57';
-import { createLedger } from './tickets.js?v=57';
-import { createSky } from './sky.js?v=57';
-import { createDayClock } from './dayclock.js?v=57';
-import { createVisitors } from './visitors.js?v=57';
-import { createKeepers } from './keepers.js?v=57';
+import { buildZoo, CONFIG as ZOO } from './zoo.js?v=58';
+import { createLedger } from './tickets.js?v=58';
+import { createSky } from './sky.js?v=58';
+import { createDayClock } from './dayclock.js?v=58';
+import { createVisitors } from './visitors.js?v=58';
+import { createKeepers } from './keepers.js?v=58';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)

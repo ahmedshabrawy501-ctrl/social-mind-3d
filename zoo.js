@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createFarm } from './animals.js?v=57';
+import { createFarm } from './animals.js?v=58';
 
 /* ==========================================================================
  * حديقة الحياة البرية — التخطيط والمدخل والأقفاص وشباك التذاكر
@@ -455,14 +455,38 @@ export function buildZoo(scene, world) {
     /* ---------------------------- شباك التذاكر ---------------------------- */
 
     /* كشك التذاكر على شمال المدخل */
-    const boothX = -34;
-    const boothZ = L.gateZ + 26;
-    bx(boothX, boothZ, 22, 9, 16, '#2f3a44');
-    bx(boothX, boothZ, 26, 1.6, 20, '#e2dbcb', 9);
-    glow.push(M(boothX, 4.6, boothZ + 8.2, 12, 3.4, 0.8), '#ffe0ac');
-    const boothSign = signMesh(signTexture(['تذاكر', 'TICKETS'], { w: 512, h: 160, bg: '#1b2b36' }), 14, 4.4);
-    boothSign.position.set(boothX, 12.5, boothZ + 8.2);
+    /* ---------------------------- شباك التذاكر ---------------------------- */
+    const boothX = -48;
+    const boothZ = L.gateZ + 30;
+    bx(boothX, boothZ, 42, 13, 24, '#33424e');            /* المكتب */
+    bx(boothX, boothZ, 46, 1.8, 28, '#e2dbcb', 13.9);      /* السقف */
+    bx(boothX, boothZ + 12.6, 30, 6.4, 0.8, '#12212b', 8.4); /* الشباك */
+    bx(boothX, boothZ + 13.4, 32, 1.3, 3.2, '#cbbfa6', 5.2); /* الطبلية */
+    glow.push(M(boothX, 8.4, boothZ + 12.9, 26, 5, 0.6), '#ffe6b8');
+    /* حاجز الطابور */
+    [-1, 1].forEach((sgn) => {
+        [0, 1, 2].forEach((i) => {
+            tube(boothX + sgn * 15, boothZ + 20 + i * 12, 0.8, 6, '#9aa4ad');
+        });
+        bx(boothX + sgn * 15, boothZ + 32, 0.7, 0.7, 26, '#c9cfd6', 5.6);
+    });
+    const boothSign = signMesh(signTexture(['شباك التذاكر', 'TICKET OFFICE'], { w: 640, h: 160, bg: '#1b2b36' }), 30, 7.5);
+    boothSign.position.set(boothX, 17.4, boothZ + 12.4);
     entrance.add(boothSign);
+
+    /* لوحة التحصيل: بتتحدّث مع كل تذكرة */
+    const cashCanvas = document.createElement('canvas');
+    cashCanvas.width = 512;
+    cashCanvas.height = 256;
+    const cashTex = new THREE.CanvasTexture(cashCanvas);
+    cashTex.colorSpace = THREE.SRGBColorSpace;
+    const cashBoard = new THREE.Mesh(
+        new THREE.PlaneGeometry(34, 17),
+        new THREE.MeshBasicMaterial({ map: cashTex, toneMapped: false }),
+    );
+    cashBoard.position.set(boothX + 30, 16, boothZ + 12.6);
+    group.add(cashBoard);
+    bx(boothX + 30, boothZ + 12.1, 38, 21, 1.4, '#0b131a', 16);
 
     /* بوابات الدخول: ثلاث بوابات دوّارة */
     const turnstiles = [];
@@ -519,6 +543,7 @@ export function buildZoo(scene, world) {
         boardTex.needsUpdate = true;
     }
     drawBoard();
+    drawCash();
 
     /* سعر التذكرة على المدخل */
     const priceSign = signMesh(
@@ -778,9 +803,39 @@ export function buildZoo(scene, world) {
 
     /* ---------------------------- الحركة ---------------------------- */
 
+    function drawCash() {
+        const ctx = cashCanvas.getContext('2d');
+        ctx.direction = 'rtl';
+        ctx.fillStyle = '#0b131a';
+        ctx.fillRect(0, 0, 512, 256);
+        ctx.strokeStyle = '#d8b45e';
+        ctx.lineWidth = 7;
+        ctx.strokeRect(7, 7, 498, 242);
+        ctx.fillStyle = '#9fb3c4';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '500 30px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';
+        ctx.fillText('تحصيل النهارده', 256, 44);
+        ctx.fillStyle = '#d8b45e';
+        ctx.font = '700 76px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';
+        ctx.fillText(`${lastState.today?.revenue ?? 0}`, 300, 120);
+        ctx.font = '500 32px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(lastState.currency || CONFIG.currency, 392, 140);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fff6e2';
+        ctx.font = '500 34px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';
+        ctx.fillText(`تذاكر ${lastState.today?.in ?? 0}   ·   جوّه ${lastState.inside ?? 0}`, 256, 196);
+        ctx.fillStyle = '#9fb3c4';
+        ctx.font = '500 26px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';
+        ctx.fillText(`يوم ${lastState.day ?? 1}`, 256, 232);
+        cashTex.needsUpdate = true;
+    }
+
     function setTicketState(state) {
         lastState = state;
         drawBoard();
+        drawCash();
     }
 
     function passGate(dir) {

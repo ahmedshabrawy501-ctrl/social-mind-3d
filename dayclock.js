@@ -10,7 +10,8 @@ export const DAY = {
     secondsPerDay: 300,
     startTime: 0.33,        /* 08:00 */
     storeKey: 'sm-zoo-clock-v1',
-    maxCatchUpDays: 1,
+    maxCatchUpDays: 0,
+    openTime: 0.355,
 };
 
 export function createDayClock() {
@@ -23,16 +24,9 @@ export function createDayClock() {
             if (saved && Number.isFinite(saved.day) && Number.isFinite(saved.time)) {
                 state.day = Math.max(1, Math.round(saved.day));
                 state.time = saved.time;
-                /* كم يوم عدّى والصفحة مقفولة */
-                if (Number.isFinite(saved.savedAt)) {
-                    const away = (Date.now() - saved.savedAt) / 1000;
-                    if (away > 0) {
-                        const advanced = away / DAY.secondsPerDay;
-                        const days = Math.min(DAY.maxCatchUpDays, Math.floor(advanced));
-                        state.day += days;
-                        state.time = (state.time + (advanced - Math.floor(advanced))) % 1;
-                    }
-                }
+                /* الحديقة بتفتح دايمًا في النهار: بنحفظ رقم اليوم،
+                   وبنسيب الوقت يبدأ من أول النهار مش من آخر مرة */
+                state.time = DAY.openTime;
             }
         }
     } catch (err) {
