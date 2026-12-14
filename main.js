@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { buildZoo, CONFIG as ZOO } from './zoo.js?v=48';
-import { createLedger } from './tickets.js?v=48';
-import { createSky } from './sky.js?v=48';
-import { createDayClock } from './dayclock.js?v=48';
-import { createVisitors } from './visitors.js?v=48';
+import { buildZoo, CONFIG as ZOO } from './zoo.js?v=49';
+import { createLedger } from './tickets.js?v=49';
+import { createSky } from './sky.js?v=49';
+import { createDayClock } from './dayclock.js?v=49';
+import { createVisitors } from './visitors.js?v=49';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)
@@ -401,7 +401,9 @@ function animate() {
     tickDayPanel();
 
     zoo.update(dt, controls.target);
-    if (visitors) visitors.update(dt);
+    if (visitors) {
+        try { visitors.update(dt); } catch (err) { window.__zooErr = String(err && err.stack || err); }
+    }
 
     controls.update();
     renderer.render(scene, camera);
@@ -464,6 +466,7 @@ const ledger = createLedger({ keyProvider: () => dayClock.dayKey() });
 
 /* الزوار: بيدخلوا ويخرجوا ويحركوا شباك التذاكر بنفسهم */
 visitors = createVisitors({ scene: world, routes: zoo.routes, ledger, gate: zoo, dayClock });
+window.__zoo = { zoo, visitors, ledger, dayClock, scene };
 const $ = (id) => document.getElementById(id);
 
 const hudEls = {
