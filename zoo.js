@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createFarm } from './animals.js?v=62';
+import { createFarm } from './animals.js?v=63';
 
 /* ==========================================================================
  * حديقة الحياة البرية — التخطيط والمدخل والأقفاص وشباك التذاكر
@@ -840,6 +840,14 @@ export function buildZoo(scene, world) {
         drawCash();
     }
 
+    /* عدد اللي جوّه فعلاً بيتحدّث من الزوار نفسهم */
+    function setCrowd(n) {
+        if (lastState.inside === n) return;
+        lastState = { ...lastState, inside: n };
+        drawBoard();
+        drawCash();
+    }
+
     function passGate(dir) {
         const t = turnstiles[Math.floor(rnd() * turnstiles.length)];
         t.target += (dir === 'out' ? -1 : 1) * (Math.PI * 2) / 3;
@@ -865,6 +873,7 @@ export function buildZoo(scene, world) {
             walk: L.walk,
         },
         setTicketState,
+        setCrowd,
         passGate,
         update,
         opening: {

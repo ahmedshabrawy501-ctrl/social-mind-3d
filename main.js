@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { buildZoo, CONFIG as ZOO } from './zoo.js?v=62';
-import { createLedger } from './tickets.js?v=62';
-import { createSky } from './sky.js?v=62';
-import { createDayClock } from './dayclock.js?v=62';
-import { createVisitors } from './visitors.js?v=62';
-import { createKeepers } from './keepers.js?v=62';
+import { buildZoo, CONFIG as ZOO } from './zoo.js?v=63';
+import { createLedger } from './tickets.js?v=63';
+import { createSky } from './sky.js?v=63';
+import { createDayClock } from './dayclock.js?v=63';
+import { createVisitors } from './visitors.js?v=63';
+import { createKeepers } from './keepers.js?v=63';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)
@@ -345,6 +345,8 @@ if (clockTime || clockDate) {
 /* ---------------------------- الحركة ---------------------------- */
 
 const clock = new THREE.Clock();
+let crowdClock = 0;
+let lastCrowd = -1;
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2);
 
 function animate() {
@@ -404,6 +406,21 @@ function animate() {
     tickDayPanel();
 
     zoo.update(dt, controls.target);
+
+    /* عدد الناس جوّه الحديقة بيتقرأ من الزوار نفسهم مش من عدّاد التذاكر */
+    if (visitors) {
+        crowdClock += dt;
+        if (crowdClock > 0.8) {
+            crowdClock = 0;
+            const n = visitors.count();
+            if (n !== lastCrowd) {
+                lastCrowd = n;
+                const el = document.getElementById('t-inside');
+                if (el) el.textContent = String(n);
+                zoo.setCrowd(n);
+            }
+        }
+    }
     if (visitors) {
         try { visitors.update(dt); } catch (err) { window.__zooErr = String(err && err.stack || err); }
     }
