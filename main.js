@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { buildZoo, CONFIG as ZOO } from './zoo.js?v=63';
-import { createLedger } from './tickets.js?v=63';
-import { createSky } from './sky.js?v=63';
-import { createDayClock } from './dayclock.js?v=63';
-import { createVisitors } from './visitors.js?v=63';
-import { createKeepers } from './keepers.js?v=63';
+import { buildZoo, CONFIG as ZOO } from './zoo.js?v=64';
+import { createLedger } from './tickets.js?v=64';
+import { createSky } from './sky.js?v=64';
+import { createDayClock } from './dayclock.js?v=64';
+import { createVisitors } from './visitors.js?v=64';
+import { createKeepers } from './keepers.js?v=64';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)
@@ -535,7 +535,6 @@ ledger.subscribe((state) => {
     if (hudEls.in) hudEls.in.textContent = String(state.today.in);
     if (hudEls.out) hudEls.out.textContent = String(state.today.out);
     if (hudEls.rev) hudEls.rev.textContent = `${state.today.revenue} ${state.currency}`;
-    if (hudEls.inside) hudEls.inside.textContent = String(state.inside);
     if (hudEls.days) {
         hudEls.days.innerHTML = state.days
             .slice(0, 30)
