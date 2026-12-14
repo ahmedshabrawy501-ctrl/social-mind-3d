@@ -10,7 +10,7 @@ export const DAY = {
     secondsPerDay: 300,
     startTime: 0.33,        /* 08:00 */
     storeKey: 'sm-zoo-clock-v1',
-    maxCatchUpDays: 30,
+    maxCatchUpDays: 1,
 };
 
 export function createDayClock() {

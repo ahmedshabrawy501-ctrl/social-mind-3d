@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
-import { buildZoo, CONFIG as ZOO } from './zoo.js?v=49';
-import { createLedger } from './tickets.js?v=49';
-import { createSky } from './sky.js?v=49';
-import { createDayClock } from './dayclock.js?v=49';
-import { createVisitors } from './visitors.js?v=49';
+import { buildZoo, CONFIG as ZOO } from './zoo.js?v=50';
+import { createLedger } from './tickets.js?v=50';
+import { createSky } from './sky.js?v=50';
+import { createDayClock } from './dayclock.js?v=50';
+import { createVisitors } from './visitors.js?v=50';
 
 /* ------------------------------------------------------------------ *
  * سوشيال مايند · مساحة ثلاثية الأبعاد فاضية (three.js / WebGL)
@@ -484,7 +484,10 @@ const hudEls = {
 const AR_DAY = { Sunday: 'الأحد', Monday: 'الاتنين', Tuesday: 'التلات', Wednesday: 'الأربع', Thursday: 'الخميس', Friday: 'الجمعة', Saturday: 'السبت' };
 
 function dayLabel(key) {
+    /* مفتاح اليوم بقى "day-3" (يوم الحديقة) مش تاريخ */
+    if (typeof key === 'string' && key.indexOf('day-') === 0) return `يوم ${key.slice(4)}`;
     const d = new Date(`${key}T12:00:00`);
+    if (Number.isNaN(d.getTime())) return String(key);
     const wd = new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(d);
     return `${AR_DAY[wd] ?? wd} ${key.slice(8)}/${key.slice(5, 7)}`;
 }

@@ -85,9 +85,11 @@ function makePerson(rnd) {
     cap.position.y = 10.62;
 
     [lm1, lm2, am1, am2, torso, hip, head, cap].forEach((m) => {
-        m.castShadow = true;
+        m.castShadow = false;
         m.receiveShadow = false;
     });
+    torso.castShadow = true;
+    head.castShadow = true;
 
     g.add(legL, legR, armL, armR, torso, hip, head, cap);
     return { group: g, legL, legR, armL, armR, head, torso };
